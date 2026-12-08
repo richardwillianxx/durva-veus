@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { site, whatsappLink } from "@/lib/site";
+import { CookiePreferencesLink } from "./cookie-banner";
 
 export function Footer() {
   const wa = whatsappLink();
@@ -30,6 +31,7 @@ export function Footer() {
           <Link href="/politicas/trocas-e-devolucoes">Trocas e devoluções</Link>
           <Link href="/politicas/privacidade">Privacidade</Link>
           <Link href="/politicas/cookies">Cookies</Link>
+          <CookiePreferencesLink />
           <Link href="/politicas/termos">Termos de uso</Link>
           <Link href="/contato">Contato e dúvidas</Link>
         </nav>

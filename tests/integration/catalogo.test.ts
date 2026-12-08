@@ -55,3 +55,18 @@ describe("RN-01-001 vitrine só com véus publicados", () => {
     expect(await findRedirect("veu-antigo")).toBeNull();
   });
 });
+
+describe("RN-01-001 feed do Merchant Center", () => {
+  beforeEach(resetDb);
+
+  it("deve listar só variações ativas de véus publicados, com preço e estoque reais", async () => {
+    const { buildMerchantFeed } = await import("@/server/modules/catalogo/merchant-feed");
+    const pub = await seedVariant({ priceCents: 18990, stock: 2 });
+    await seedVariant({ published: false });
+    const feed = await buildMerchantFeed();
+    expect(feed.match(/<item>/g)).toHaveLength(1);
+    expect(feed).toContain(`<g:id>${pub.variant.sku}</g:id>`);
+    expect(feed).toContain("<g:price>189.90 BRL</g:price>");
+    expect(feed).toContain("<g:availability>in_stock</g:availability>");
+  });
+});

@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
+import { magicLink } from "better-auth/plugins/magic-link";
 import { twoFactor } from "better-auth/plugins/two-factor";
 import { v7 as uuidv7 } from "uuid";
 import { db } from "@/server/db";
@@ -83,6 +84,7 @@ export const auth = betterAuth({
       "/sign-in/email": { window: 60, max: 5 },
       "/sign-up/email": { window: 60, max: 3 },
       "/request-password-reset": { window: 60, max: 3 },
+      "/sign-in/magic-link": { window: 60, max: 3 },
       "/two-factor/verify-totp": { window: 60, max: 5 },
       "/two-factor/verify-backup-code": { window: 60, max: 5 },
     },
@@ -92,7 +94,27 @@ export const auth = betterAuth({
     ipAddress: { ipAddressHeaders: ["cf-connecting-ip", "x-forwarded-for"] },
     database: { generateId: () => uuidv7() },
   },
-  plugins: [twoFactor({ issuer: "Durva Véus" }), nextCookies()],
+  plugins: [
+    twoFactor({ issuer: "Durva Véus" }),
+    // Link mágico para clientes (AT-04). Admin com 2FA continua exigindo o código depois do link.
+    magicLink({
+      expiresIn: 15 * 60,
+      sendMagicLink: async ({ email, url }) => {
+        await sendEmail({
+          to: email,
+          subject: "Seu link para entrar — Durva Véus",
+          text: `Use este link para entrar (vale 15 minutos): ${url}`,
+          html: actionEmail(
+            "Entrar na Durva Véus",
+            "Clique no botão para entrar. O link vale por 15 minutos e só funciona uma vez.",
+            "Entrar",
+            url,
+          ),
+        });
+      },
+    }),
+    nextCookies(),
+  ],
 });
 
 export type Session = typeof auth.$Infer.Session;

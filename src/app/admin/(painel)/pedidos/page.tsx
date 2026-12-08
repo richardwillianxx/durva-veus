@@ -22,15 +22,36 @@ const filters = [
 
 /** ADM-02 Pedidos. */
 export default async function PedidosAdminPage({ searchParams }: PageProps<"/admin/pedidos">) {
-  const raw = (await searchParams).filtro;
+  const sp = await searchParams;
+  const raw = sp.filtro;
+  const q = typeof sp.q === "string" ? sp.q.slice(0, 60) : "";
   const filtro =
     typeof raw === "string" && (["a-enviar", "revisar", ...ORDER_STATUSES] as string[]).includes(raw)
       ? (raw as OrderStatus | "a-enviar" | "revisar")
       : undefined;
-  const rows = await listOrders(filtro);
+  const rows = await listOrders(filtro, 100, q);
   return (
     <>
       <PageTitle>Pedidos</PageTitle>
+      <form action="/admin/pedidos" role="search" className="mb-3 flex gap-2">
+        {filtro && <input type="hidden" name="filtro" value={filtro} />}
+        <label htmlFor="busca-pedido" className="sr-only">
+          Buscar por número ou nome
+        </label>
+        <input
+          id="busca-pedido"
+          name="q"
+          defaultValue={q}
+          placeholder="Nº do pedido ou nome"
+          className="border-border bg-surface h-11 w-full max-w-xs border px-3 text-sm"
+        />
+        <button
+          type="submit"
+          className="border-foreground h-11 border px-4 text-xs tracking-widest uppercase"
+        >
+          Buscar
+        </button>
+      </form>
       <nav aria-label="Filtros" className="mb-4 flex gap-2 overflow-x-auto">
         {filters.map((f) => (
           <Link

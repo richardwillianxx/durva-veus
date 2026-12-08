@@ -6,6 +6,8 @@ import { requireCustomerPage } from "@/server/auth/guards";
 import { currentNewsletterConsent } from "@/server/modules/contas/lgpd";
 import { site } from "@/lib/site";
 import { DeleteAccount, NewsletterToggle, ProfileForm } from "./forms";
+import { AddressBook } from "./addresses";
+import { listAddresses } from "@/server/modules/contas/addresses";
 
 export const metadata: Metadata = { title: "Meus dados", robots: { index: false } };
 
@@ -13,13 +15,20 @@ export const metadata: Metadata = { title: "Meus dados", robots: { index: false 
 export default async function MeusDadosPage() {
   const { userId } = await requireCustomerPage("/conta/dados");
   const [user] = await db.select().from(users).where(eq(users.id, userId));
-  const newsletter = await currentNewsletterConsent(userId, user!.email);
+  const [newsletter, addresses] = await Promise.all([
+    currentNewsletterConsent(userId, user!.email),
+    listAddresses(userId),
+  ]);
   return (
     <div className="flex max-w-xl flex-col gap-12">
       <section>
         <h2 className="mb-4 text-xs tracking-[0.2em] uppercase">Dados da conta</h2>
         <p className="text-muted-foreground mb-4 text-sm">E-mail: {user!.email}</p>
         <ProfileForm name={user!.name} phone={user!.phone ?? ""} />
+      </section>
+      <section>
+        <h2 className="mb-4 text-xs tracking-[0.2em] uppercase">Endereços</h2>
+        <AddressBook addresses={addresses} />
       </section>
       <section>
         <h2 className="mb-4 text-xs tracking-[0.2em] uppercase">Comunicações</h2>

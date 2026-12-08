@@ -1,4 +1,4 @@
-import { and, count, desc, eq, gte, inArray, sql, sum } from "drizzle-orm";
+import { and, count, desc, eq, gte, ilike, inArray, sql, sum } from "drizzle-orm";
 import { db } from "@/server/db";
 import {
   auditLogs,
@@ -75,8 +75,18 @@ export async function dashboard() {
   };
 }
 
-export async function listOrders(filter: OrderStatus | "a-enviar" | "revisar" | undefined, limit = 100) {
-  const where =
+export async function listOrders(
+  filter: OrderStatus | "a-enviar" | "revisar" | undefined,
+  limit = 100,
+  q?: string,
+) {
+  const term = q?.trim().slice(0, 60);
+  const search = term
+    ? /^\d+$/.test(term)
+      ? eq(orders.orderNumber, Number(term))
+      : ilike(orders.customerName, `%${term.replace(/[%_\\]/g, (c) => `\\${c}`)}%`)
+    : undefined;
+  const statusFilter =
     filter === "a-enviar"
       ? inArray(orders.status, ["paid", "label_created", "ready_for_pickup"])
       : filter === "revisar"
@@ -84,7 +94,12 @@ export async function listOrders(filter: OrderStatus | "a-enviar" | "revisar" | 
         : filter
           ? eq(orders.status, filter)
           : undefined;
-  return db.select().from(orders).where(where).orderBy(desc(orders.createdAt)).limit(limit);
+  return db
+    .select()
+    .from(orders)
+    .where(and(statusFilter, search))
+    .orderBy(desc(orders.createdAt))
+    .limit(limit);
 }
 
 export async function listProductsAdmin() {

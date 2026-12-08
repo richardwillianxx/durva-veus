@@ -131,3 +131,37 @@ describe("TO-17 direito de arrependimento", () => {
     expect((await requestReturn(id, undefined)).ok).toBe(false);
   });
 });
+
+describe("RN-06-001 endereços salvos", () => {
+  beforeEach(resetDb);
+
+  it("deve salvar, marcar padrão e impedir que outra cliente altere ou apague", async () => {
+    const { deleteAddress, listAddresses, saveAddress, setDefaultAddress } =
+      await import("@/server/modules/contas/addresses");
+    const maria = await seedUser();
+    const outra = await seedUser("outra@exemplo.com");
+    const a = {
+      recipientName: "Maria Silva",
+      zipCode: "20040002",
+      street: "Rua A",
+      number: "1",
+      district: "Centro",
+      city: "Rio",
+      complement: undefined,
+      state: "RJ" as const,
+    };
+    await saveAddress(maria.id, a);
+    await saveAddress(maria.id, { ...a, number: "2" });
+    const list = await listAddresses(maria.id);
+    expect(list.map((x) => x.isDefault)).toEqual([true, false]);
+    await setDefaultAddress(maria.id, list[1]!.id);
+    expect((await listAddresses(maria.id))[0]!.number).toBe("2");
+    expect((await saveAddress(outra.id, { ...a, street: "Invadida" }, list[0]!.id)).ok).toBe(false);
+    expect(await deleteAddress(outra.id, list[0]!.id)).toBe(false);
+    await setDefaultAddress(outra.id, list[0]!.id);
+    expect((await listAddresses(maria.id))[0]!.number).toBe("2");
+    expect(await deleteAddress(maria.id, list[0]!.id)).toBe(true);
+    for (let i = 0; i < 5; i++) await saveAddress(maria.id, { ...a, number: String(10 + i) });
+    expect((await listAddresses(maria.id)).length).toBe(5);
+  });
+});

@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { z } from "zod";
-import { nameSchema, onlyDigits } from "@/lib/validation";
+import { addressSchema, nameSchema, onlyDigits } from "@/lib/validation";
+import { deleteAddress, saveAddress, setDefaultAddress } from "@/server/modules/contas/addresses";
 import { auth } from "@/server/auth";
 import { requireCustomer } from "@/server/auth/guards";
 import { db } from "@/server/db";
@@ -57,5 +58,33 @@ export async function deleteAccountAction(input: unknown) {
     return { ok: false as const, message: "Senha incorreta." };
   }
   await deleteMyAccount(userId);
+  return { ok: true as const };
+}
+
+export async function saveAddressAction(input: unknown, id?: string) {
+  const { userId } = await requireCustomer();
+  const parsed = addressSchema.safeParse(input);
+  if (!parsed.success)
+    return { ok: false as const, message: parsed.error.issues[0]?.message ?? "Endereço inválido." };
+  if (id !== undefined && !z.uuid().safeParse(id).success)
+    return { ok: false as const, message: "Endereço inválido." };
+  const r = await saveAddress(userId, parsed.data, id);
+  revalidatePath("/conta/dados");
+  return r;
+}
+
+export async function deleteAddressAction(id: string) {
+  const { userId } = await requireCustomer();
+  if (!z.uuid().safeParse(id).success) return { ok: false as const };
+  await deleteAddress(userId, id);
+  revalidatePath("/conta/dados");
+  return { ok: true as const };
+}
+
+export async function setDefaultAddressAction(id: string) {
+  const { userId } = await requireCustomer();
+  if (!z.uuid().safeParse(id).success) return { ok: false as const };
+  await setDefaultAddress(userId, id);
+  revalidatePath("/conta/dados");
   return { ok: true as const };
 }

@@ -87,7 +87,23 @@ export default async function VeuPage({ params }: PageProps<"/veus/[slug]">) {
           .where(and(eq(favorites.userId, session.user.id), eq(favorites.productId, p.id)))
       ).length > 0
     : false;
-  const jsonLd = JSON.stringify(productJsonLd(p)).replace(/</g, "\\u003c");
+  const jsonLd = JSON.stringify([
+    productJsonLd(p),
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Véus", item: `${site.url}/veus` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: p.category.name,
+          item: `${site.url}/colecoes/${p.category.slug}`,
+        },
+        { "@type": "ListItem", position: 3, name: p.name, item: `${site.url}/veus/${p.slug}` },
+      ],
+    },
+  ]).replace(/</g, "\\u003c");
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 lg:px-12 lg:py-10">

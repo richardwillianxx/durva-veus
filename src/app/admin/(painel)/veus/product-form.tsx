@@ -94,6 +94,17 @@ export function ProductForm({
             Título (até 70)
             <Input maxLength={70} value={form.seoTitle} onChange={set("seoTitle")} />
           </Label>
+          <div className="border-border bg-background border p-3" aria-label="Prévia no Google">
+            <p className="text-muted-foreground text-xs">
+              durvaveus.com.br › veus › {form.slug || "novo-veu"}
+            </p>
+            <p className="text-[#1a0dab]">
+              {(form.seoTitle || form.name || "Nome do véu") + " | Durva Véus"}
+            </p>
+            <p className="text-muted-foreground text-sm">
+              {(form.seoDescription || form.description || "Descrição do véu").slice(0, 160)}
+            </p>
+          </div>
           <Label>
             Descrição (até 160)
             <Textarea maxLength={160} value={form.seoDescription} onChange={set("seoDescription")} />

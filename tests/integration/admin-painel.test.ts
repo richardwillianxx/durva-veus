@@ -289,3 +289,12 @@ describe("runbook: webhook perdido", () => {
     expect((await db.select().from(orders).where(eq(orders.id, w.order.id)))[0]!.status).toBe("paid");
   });
 });
+
+describe("ADM-02 busca de pedidos", () => {
+  it("deve achar por número ou por nome", async () => {
+    const { order: o } = await order();
+    expect((await listOrders(undefined, 100, String(o.orderNumber))).map((r) => r.id)).toEqual([o.id]);
+    expect((await listOrders(undefined, 100, "maria")).length).toBe(1);
+    expect((await listOrders(undefined, 100, "ninguem")).length).toBe(0);
+  });
+});

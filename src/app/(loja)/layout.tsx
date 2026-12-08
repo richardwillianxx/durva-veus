@@ -2,6 +2,7 @@ import { Footer } from "@/components/loja/footer";
 import { Header } from "@/components/loja/header";
 import { Analytics } from "@/components/loja/analytics";
 import { CookieBanner } from "@/components/loja/cookie-banner";
+import { WhatsAppButton } from "@/components/loja/whatsapp-button";
 
 export default function LojaLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -17,6 +18,7 @@ export default function LojaLayout({ children }: { children: React.ReactNode }) 
         {children}
       </main>
       <Footer />
+      <WhatsAppButton />
       <CookieBanner />
       <Analytics ga4Id={process.env.NEXT_PUBLIC_GA4_ID} pixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID} />
     </div>

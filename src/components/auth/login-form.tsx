@@ -14,7 +14,16 @@ export function LoginForm({ returnTo, showSignup = true }: { returnTo?: string; 
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [magicSent, setMagicSent] = useState(false);
   const target = safeReturnTo(returnTo);
+
+  if (magicSent) {
+    return (
+      <p className="text-muted-foreground text-center">
+        Se houver uma conta com esse e-mail, enviamos um link para entrar. Ele vale 15 minutos.
+      </p>
+    );
+  }
 
   return (
     <form
@@ -68,6 +77,22 @@ export function LoginForm({ returnTo, showSignup = true }: { returnTo?: string; 
       <Button type="submit" size="lg" disabled={pending}>
         {pending ? "Entrando…" : "Entrar"}
       </Button>
+      {showSignup && (
+        <button
+          type="button"
+          className="text-sm underline"
+          disabled={pending}
+          onClick={async () => {
+            if (!email) return setError("Digite seu e-mail para receber o link.");
+            setPending(true);
+            await authClient.signIn.magicLink({ email, callbackURL: target });
+            setPending(false);
+            setMagicSent(true); // mesma resposta exista ou não a conta (SEG-24)
+          }}
+        >
+          Entrar sem senha: receber link por e-mail
+        </button>
+      )}
       <div className="flex justify-between text-sm">
         <Link href="/recuperar-senha" className="underline">
           Esqueci minha senha

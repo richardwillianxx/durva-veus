@@ -11,8 +11,32 @@ export const metadata: Metadata = {
 };
 
 /** LOJ-13. Atendimento eletrônico (Decreto 7.962, art. 4º). */
+const faq = [
+  [
+    "Quanto tempo leva a entrega?",
+    "O prazo aparece no checkout, conforme o CEP e a transportadora escolhida, contado a partir da postagem.",
+  ],
+  [
+    "Posso retirar pessoalmente?",
+    "Sim, a retirada em mãos é grátis; depois do pagamento combinamos local e horário.",
+  ],
+  [
+    "E se eu me arrepender?",
+    "Você tem 7 dias após receber para desistir pelo próprio site, com reembolso integral.",
+  ],
+] as const;
+
 export default function ContatoPage() {
   const wa = whatsappLink("Olá! Tenho uma dúvida sobre os véus.");
+  const faqJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map(([q, a]) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  }).replace(/</g, "\\u003c");
   return (
     <Prose title="Contato e dúvidas" intro="Respondemos em até 5 dias úteis — normalmente bem antes.">
       <p>
@@ -30,19 +54,13 @@ export default function ContatoPage() {
           </>
         )}
       </p>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <h2>Perguntas frequentes</h2>
-      <p>
-        <strong>Quanto tempo leva a entrega?</strong> O prazo aparece no checkout, conforme o CEP e a
-        transportadora escolhida, contado a partir da postagem.
-      </p>
-      <p>
-        <strong>Posso retirar pessoalmente?</strong> Sim, a retirada em mãos é grátis; depois do pagamento
-        combinamos local e horário.
-      </p>
-      <p>
-        <strong>E se eu me arrepender?</strong> Você tem 7 dias após receber para desistir pelo próprio site,
-        com reembolso integral.
-      </p>
+      {faq.map(([q, a]) => (
+        <p key={q}>
+          <strong>{q}</strong> {a}
+        </p>
+      ))}
       <h2>Mande uma mensagem</h2>
       <ContactForm turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""} />
     </Prose>

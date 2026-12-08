@@ -40,11 +40,13 @@ export function CheckoutForm({
   maxInstallments,
   defaults,
   turnstileSiteKey,
+  savedAddresses = [],
 }: {
   giftWrapCents: number;
   maxInstallments: number;
   defaults: { name: string; email: string };
   turnstileSiteKey: string;
+  savedAddresses?: (typeof emptyAddress & { id: string; isDefault: boolean })[];
 }) {
   const router = useRouter();
   const { hydrated, lines, cart } = usePricedCart();
@@ -56,10 +58,19 @@ export function CheckoutForm({
     phone: "",
     cpf: "",
   });
-  const [zip, setZip] = useState("");
+  const [zip, setZip] = useState(
+    () =>
+      (savedAddresses.find((a) => a.isDefault) ?? savedAddresses[0])?.zipCode.replace(
+        /^(\d{5})(\d{3})$/,
+        "$1-$2",
+      ) ?? "",
+  );
   const [options, setOptions] = useState<DeliveryOption[] | null>(null);
   const [deliveryOptionId, setDeliveryOptionId] = useState<string>("");
-  const [address, setAddress] = useState(emptyAddress);
+  const defaultAddress = savedAddresses.find((a) => a.isDefault) ?? savedAddresses[0];
+  const [address, setAddress] = useState(
+    defaultAddress ? { ...emptyAddress, ...defaultAddress } : emptyAddress,
+  );
   const [giftWrap, setGiftWrap] = useState(false);
   const [giftMessage, setGiftMessage] = useState("");
   const [newsletter, setNewsletter] = useState(false);
@@ -267,6 +278,29 @@ export function CheckoutForm({
           )}
           {options && !isPickup && deliveryOptionId && (
             <div className="mt-5 grid gap-4 sm:grid-cols-6">
+              {savedAddresses.length > 1 && (
+                <Label className="sm:col-span-6">
+                  Endereço salvo
+                  <select
+                    className="border-border bg-surface h-11 border px-2"
+                    onChange={(e) => {
+                      const a = savedAddresses.find((x) => x.id === e.target.value);
+                      if (!a) return;
+                      setAddress({ ...emptyAddress, ...a });
+                      setZip(formatZip(a.zipCode));
+                      setOptions(null);
+                      setDeliveryOptionId("");
+                    }}
+                    defaultValue={defaultAddress?.id}
+                  >
+                    {savedAddresses.map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.street}, {a.number} — {a.city}/{a.state}
+                      </option>
+                    ))}
+                  </select>
+                </Label>
+              )}
               <Label className="sm:col-span-6">
                 Quem vai receber
                 <Input

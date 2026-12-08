@@ -10,6 +10,10 @@ import { clientIp } from "@/server/lib/request";
 import { orderCookieName } from "@/server/modules/pedidos/access";
 import { cartLinesSchema, zipSchema } from "@/server/modules/pedidos/cart-schema";
 import { checkoutSchema } from "@/server/modules/pedidos/checkout-schema";
+import { eq } from "drizzle-orm";
+import { db } from "@/server/db";
+import { orders } from "@/server/db/schema";
+import { sendOrderReceivedEmail } from "@/server/modules/notificacoes/pedidos";
 import { computeCheckout, createOrder } from "@/server/modules/pedidos/create-order";
 
 const previewSchema = z.object({
@@ -64,5 +68,10 @@ export async function submitCheckoutAction(input: unknown): Promise<SubmitResult
     path: `/pedido/${result.orderId}`,
     maxAge: 60 * 86_400,
   });
+  if (result.created && result.status !== "canceled") {
+    const [order] = await db.select().from(orders).where(eq(orders.id, result.orderId));
+    // O e-mail leva o link com token; falha no envio não desfaz o pedido.
+    if (order) await sendOrderReceivedEmail(order, result.accessToken).catch(() => {});
+  }
   return { ok: true, orderId: result.orderId, paymentError: result.paymentError };
 }

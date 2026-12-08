@@ -89,6 +89,8 @@ export type CreateOrderResult =
       accessToken: string;
       status: "awaiting_payment" | "canceled";
       paymentError?: string;
+      /** true só na primeira criação (repetições do mesmo envio voltam false). */
+      created: boolean;
     }
   | {
       ok: false;
@@ -221,6 +223,7 @@ export async function createOrder(
     accessToken,
     status: fresh!.status === "canceled" ? "canceled" : "awaiting_payment",
     paymentError,
+    created: true,
   };
 }
 
@@ -262,6 +265,7 @@ async function resumeExisting(
     accessToken,
     status: fresh!.status === "canceled" ? "canceled" : "awaiting_payment",
     paymentError,
+    created: false,
   };
 }
 

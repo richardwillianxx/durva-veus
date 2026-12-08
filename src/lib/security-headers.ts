@@ -31,6 +31,8 @@ export function buildCsp(opts: { isDev: boolean; imageHosts?: string[]; sentryHo
     "font-src": ["'self'", "data:"],
     "connect-src": [
       "'self'",
+      // Upload direto das fotos para o R2 por URL pré-assinada (SEG-19).
+      "https://*.r2.cloudflarestorage.com",
       ...mp,
       ...ga,
       "https://www.facebook.com",

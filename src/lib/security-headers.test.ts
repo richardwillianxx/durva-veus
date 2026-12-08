@@ -15,6 +15,7 @@ describe("SEG-17 cabeçalhos de segurança", () => {
     expect(csp).toContain("https://*.mercadopago.com");
     expect(csp).toContain("https://challenges.cloudflare.com");
     expect(csp).toContain("object-src 'none'");
+    expect(csp).toMatch(/connect-src [^;]*https:\/\/\*\.r2\.cloudflarestorage\.com/);
   });
   it("deve enviar HSTS só em produção", () => {
     expect(securityHeaders({ isDev: false }).some((h) => h.key === "Strict-Transport-Security")).toBe(true);

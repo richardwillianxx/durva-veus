@@ -1,19 +1,20 @@
 # Stack
 
-> **Status:** vigente — 08/12/2026 ([CHG-20261208-01](../changelog/README.md#chg-20261208-01)). Fontes: AT-01..09. Versões exatas são fixadas no `package.json` quando o projeto for criado (sempre a última estável na data; registrar aqui).
+> **Status:** vigente — 08/12/2026 ([CHG-20261208-01](../changelog/README.md#chg-20261208-01)). Fontes: AT-01..10. **Versões fixadas na [AT-10](adr/AT-10-versoes-da-stack-e-dependencias.md)** (lista completa de dependências); o `package.json` usa versões exatas.
 
 ## Aplicação
 | Camada | Tecnologia | Decisão |
 |---|---|---|
-| Framework | Next.js (App Router) + React + TypeScript (strict) | [AT-01](adr/AT-01-nextjs-full-stack-sem-plataforma.md) |
-| Gerenciador de pacotes | pnpm | AT-09 |
-| UI | Tailwind CSS + shadcn/ui + Lucide (ícones) | AT-01 |
+| Runtime | Node.js 26 LTS | [AT-10](adr/AT-10-versoes-da-stack-e-dependencias.md) |
+| Framework | Next.js 16.5 (App Router) + React 19.3 + TypeScript 6.0 (strict) | [AT-01](adr/AT-01-nextjs-full-stack-sem-plataforma.md) |
+| Gerenciador de pacotes | pnpm 12 | AT-09 |
+| UI | Tailwind CSS 4.3 + shadcn/ui + Lucide (ícones) | AT-01 |
 | Fonte | Jost (Google Fonts via `next/font`) | [design-system](../10-design/design-system.md) |
-| Formulários | React Hook Form + Zod | AT-01 |
-| Estado do carrinho | Zustand (persistido no navegador) | AT-01 |
-| Banco | PostgreSQL 16 | [AT-03](adr/AT-03-postgresql-e-drizzle.md) |
-| ORM e migrations | Drizzle ORM + drizzle-kit | AT-03 |
-| Autenticação | Better Auth (e-mail/senha, link mágico, 2FA TOTP) | [AT-04](adr/AT-04-better-auth-e-2fa.md) |
+| Formulários | React Hook Form 7 + Zod 4 | AT-01 |
+| Estado do carrinho | Zustand 5 (persistido no navegador) | AT-01 |
+| Banco | PostgreSQL 18 | [AT-03](adr/AT-03-postgresql-e-drizzle.md) |
+| ORM e migrations | Drizzle ORM 0.45 + drizzle-kit 0.31 (driver `pg`) | AT-03 |
+| Autenticação | Better Auth 1.7 (e-mail/senha, link mágico, 2FA TOTP) | [AT-04](adr/AT-04-better-auth-e-2fa.md) |
 | Pagamento | Mercado Pago (SDK oficial; Bricks/Checkout Pro) | [AT-05](adr/AT-05-mercado-pago.md) |
 | Frete | API do Melhor Envio | [AT-06](adr/AT-06-melhor-envio-e-retirada.md) |
 | Arquivos | Cloudflare R2 (API S3) | [AT-07](adr/AT-07-cloudflare-r2.md) |
@@ -26,10 +27,10 @@
 ## Testes
 | Tipo | Ferramenta |
 |---|---|
-| Unitário e integração | Vitest (+ Testing Library para componentes) |
-| Banco | PostgreSQL 16 real (Testcontainers ou `compose.yaml`) |
-| Simulação de APIs externas | MSW |
-| E2E e responsividade | Playwright (celular, tablet, desktop; Chromium, WebKit, Firefox) |
+| Unitário e integração | Vitest 5 (+ Testing Library para componentes) |
+| Banco | PostgreSQL 18 real (Testcontainers ou `compose.yaml`) |
+| Simulação de APIs externas | MSW 3 |
+| E2E e responsividade | Playwright 1.65 (celular, tablet, desktop; Chromium, WebKit, Firefox) |
 | Acessibilidade | axe (via Playwright) |
 
 ## Infraestrutura
@@ -43,4 +44,4 @@
 | CI | GitHub Actions (lint, typecheck, testes, build) | AT-09 |
 
 ## Fora da stack (não usar sem ADR)
-Medusa, Shopify, Nuvemshop, WooCommerce · Prisma · NextAuth/Auth.js, Supabase Auth, Clerk · Supabase como banco gerenciado · Vercel/Netlify como hospedagem de produção · Redux · outras bibliotecas de UI (MUI, Chakra, HeroUI) · GraphQL · microsserviços.
+Medusa, Shopify, Nuvemshop, WooCommerce · Prisma · TypeScript 7 (até o `eslint-config-next` aceitar) · drizzle 1.0-rc · NextAuth/Auth.js, Supabase Auth, Clerk · Supabase como banco gerenciado · Vercel/Netlify como hospedagem de produção · Redux · outras bibliotecas de UI (MUI, Chakra, HeroUI) · GraphQL · microsserviços.

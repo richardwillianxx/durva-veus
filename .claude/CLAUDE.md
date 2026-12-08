@@ -10,7 +10,7 @@
 Loja online própria da **Durva Véus**, que vende véus (missa, noivas, primeira comunhão, infantil) para **todo o Brasil** (sem venda internacional). A dona já vende presencialmente; o site é um novo canal.
 
 - **Uma aplicação Next.js full-stack** (App Router + TypeScript): loja, painel da dona (`/admin`) e API (Route Handlers e Server Actions) no mesmo projeto. **Sem Medusa e sem plataforma pronta** ([AT-01](../docs/02-arquitetura/adr/AT-01-nextjs-full-stack-sem-plataforma.md)).
-- **PostgreSQL 16** com **Drizzle ORM** e migrations versionadas ([AT-03](../docs/02-arquitetura/adr/AT-03-postgresql-e-drizzle.md)).
+- **PostgreSQL 18** com **Drizzle ORM** e migrations versionadas ([AT-03](../docs/02-arquitetura/adr/AT-03-postgresql-e-drizzle.md)).
 - **Login**: Better Auth, com 2FA obrigatório para o admin ([AT-04](../docs/02-arquitetura/adr/AT-04-better-auth-e-2fa.md)).
 - **Pagamento**: Mercado Pago (Pix e cartão de qualquer bandeira) ([AT-05](../docs/02-arquitetura/adr/AT-05-mercado-pago.md)). **Frete**: API do Melhor Envio + retirada em mãos ([AT-06](../docs/02-arquitetura/adr/AT-06-melhor-envio-e-retirada.md)).
 - **Hospedagem**: VPS Hostinger KVM 2 (São Paulo) + Coolify (Docker) + Cloudflare na frente; fotos e backups no Cloudflare R2 ([AT-02](../docs/02-arquitetura/adr/AT-02-vps-hostinger-coolify-cloudflare.md), [AT-07](../docs/02-arquitetura/adr/AT-07-cloudflare-r2.md)).
@@ -144,7 +144,7 @@ Pare e pergunte ao humano (não decida sozinho) quando:
 Uma pasta com um `SKILL.md` (instruções) e, às vezes, scripts. **Skills são ferramentas; as decisões do projeto (AT-xx, decisões da cliente, seção 4) têm prioridade sobre qualquer sugestão de uma skill.**
 
 ### 5.2 Onde estão
-Ordem de busca: `.claude/skills/<nome>/` (projeto: 22 links para `.agents/skills/`, travadas em `skills-lock.json`, + 1 local: `security-audit`) → `~/.claude/skills/` (do usuário). **Registro oficial, catálogo e regras por skill:** [`docs/11-agentes/skills.md`](../docs/11-agentes/skills.md). Skill instalada fora do registro deve ser registrada antes do uso.
+Ordem de busca: `.claude/skills/<nome>/` (projeto: 31 links para `.agents/skills/`, travadas em `skills-lock.json`, + 1 local: `security-audit`) → `~/.claude/skills/` (do usuário). **Registro oficial, catálogo e regras por skill:** [`docs/11-agentes/skills.md`](../docs/11-agentes/skills.md). Skill instalada fora do registro deve ser registrada antes do uso.
 
 ### 5.3 Mapa rápido: situação → skill (na ordem de uso)
 
@@ -152,16 +152,20 @@ Ordem de busca: `.claude/skills/<nome>/` (projeto: 22 links para `.agents/skills
 |---|---|---|
 | Ideia nova, funcionalidade nova, pedido vago | `brainstorming` → `writing-plans` | seção 3 e docs do módulo |
 | Requisito claro com várias etapas | `writing-plans` | seção 3 |
-| Tabela, coluna, índice, migration, query lenta | `supabase-postgres-best-practices` → `tdd` | 4.1, [`03-dados/`](../docs/03-dados/modelo-de-dados.md) |
+| Tabela, coluna, índice, migration, query lenta | `supabase-postgres-best-practices` + `drizzle-orm` → `tdd` | 4.1, [`03-dados/`](../docs/03-dados/modelo-de-dados.md) |
 | Server Action, Route Handler, módulo de regra | `api-and-interface-design` + `typescript-best-practices` → `tdd` | 4.1, 4.2, [`api.md`](../docs/04-api/api.md) |
 | Contrato de rota ou webhook | `api-and-interface-design` + `api-design-principles` | [`api.md`](../docs/04-api/api.md) |
-| Login, sessão, papéis, autorização | `auth-implementation-patterns` | 4.2, AT-04 |
-| 2FA do admin | `two-factor-authentication-best-practices` + `auth-implementation-patterns` | AT-04 |
+| Login, sessão, papéis, autorização | `better-auth-best-practices` + `auth-implementation-patterns` | 4.2, AT-04 |
+| Senha, verificação de e-mail, recuperação | `email-and-password-best-practices` | AT-04, SEG-16, SEG-24 |
+| Rate limit, cookies, CSRF e segredos do login | `better-auth-security-best-practices` | SEG-11, SEG-16, SEG-18 |
+| 2FA do admin | `two-factor-authentication-best-practices` + `better-auth-best-practices` | AT-04 |
 | Webhook, integração, entrada externa, dados pessoais | `security-and-hardening` | 4.2, 4.3 |
-| Tela nova ou revisão de tela | `ui-ux-pro-max` → `tailwind-design-system` → `vercel-composition-patterns` / `vercel-react-best-practices` | [`design-system.md`](../docs/10-design/design-system.md), telas LOJ/ADM |
-| Performance e boas práticas React/Next.js | `vercel-react-best-practices` | — |
+| Tela nova ou revisão de tela | `ui-ux-pro-max` → `tailwind-design-system` → `vercel-composition-patterns` / `vercel-react-best-practices` → `web-design-guidelines` (revisão) | [`design-system.md`](../docs/10-design/design-system.md), telas LOJ/ADM |
+| Performance e boas práticas React/Next.js | `next-performance` → `next-bundle-optimizer` / `vercel-react-best-practices` | Docs do Next.js geradas pelo `next dev` (AT-10) |
+| Ligar ou ajustar Cache Components | `next-cache-components-adoption` | AT-10 |
 | Tipos TypeScript complexos | `typescript-advanced-types` | — |
 | Teste unitário/componente | `vitest` (com `tdd`) | 6.3 |
+| Teste E2E, responsividade, acessibilidade (axe) | `playwright-best-practices` | 6.3, TO-19, TO-20 |
 | Bug | `tdd` para o teste de regressão **antes** da correção | 6.1 item 3 |
 | Revisão de código / PR | `security-review` + `clean-code` + `typescript-best-practices` | seções 4 e 9 |
 | Auditoria de segurança completa (**só se pedida**) | `security-audit` | 4.2 |
@@ -175,12 +179,12 @@ Ordem de busca: `.claude/skills/<nome>/` (projeto: 22 links para `.agents/skills
 2. No máximo 2 ou 3 skills por etapa. Leia o `SKILL.md` inteiro antes de agir; `references/` só quando ele mandar.
 3. Passe o contexto do projeto (stack, seção 4, IDs de telas, módulos e regras).
 4. Conflito: decisões da cliente e seções 4 e 9 > documentos do projeto > skill mais específica > skill genérica.
-5. Descarte o que contrariar a stack ou uma decisão (Medusa, Shopify, Prisma, NextAuth/Auth.js, Supabase Auth, `auth.uid()`, Vercel como hospedagem de produção, outra biblioteca de UI além de shadcn/ui + Lucide).
+5. Descarte o que contrariar a stack ou uma decisão (Medusa, Shopify, Prisma, TypeScript 7, drizzle 1.0-rc, deploy na Vercel, NextAuth/Auth.js, Supabase Auth, `auth.uid()`, Vercel como hospedagem de produção, outra biblioteca de UI além de shadcn/ui + Lucide).
 6. Aplique pelo fluxo da seção 3 e registre as skills no CHG (`Skills utilizadas`).
 
 ### 5.5 Regras críticas por skill (detalhe em [`skills.md`](../docs/11-agentes/skills.md))
 - `supabase-postgres-best-practices`: **obrigatória** antes de mudar o banco; ignore o que é específico do Supabase (`auth.uid()`, RLS do Supabase, roles `anon`/`authenticated`). Aqui o banco é PostgreSQL puro com Drizzle.
-- Testes de banco com **PostgreSQL 16 real** (Testcontainers ou o Postgres do `compose.yaml`) e todas as migrations; nada de SQLite ou banco em memória.
+- Testes de banco com **PostgreSQL 18 real** (Testcontainers ou o Postgres do `compose.yaml`) e todas as migrations; nada de SQLite ou banco em memória.
 - `caveman`: só quando o humano pedir, e só nas respostas do chat; arquivos sempre em português completo.
 - `find-skills`: só sugere; instalar exige aprovação humana (5.6).
 - `security-audit`: só quando pedida.
@@ -192,7 +196,7 @@ Ordem de busca: `.claude/skills/<nome>/` (projeto: 22 links para `.agents/skills
 3. Atualize `docs/11-agentes/skills.md` e o mapa 5.3 deste arquivo.
 4. Crie um CHG do tipo `chore(agentes)`.
 
-Skills recomendadas para instalar quando o código começar (aguardam aprovação): ver [`skills.md` §4](../docs/11-agentes/skills.md#4-skills-recomendadas-ainda-não-instaladas).
+Skills avaliadas e não instaladas: ver [`skills.md` §4](../docs/11-agentes/skills.md#4-skills-recomendadas-ainda-não-instaladas).
 
 ---
 
@@ -217,7 +221,7 @@ Os cenários **TO-01..TO-20** de [`testes-obrigatorios.md`](../docs/07-qualidade
 | Regra de domínio (cálculo, estado, validação) | Unitário (Vitest) com casos de borda |
 | Cálculo de dinheiro (preço, frete, parcelas, presente, total) | Unitário com centavos, zero, limites e soma dos itens = total |
 | Transição de estado | Unitário com transições válidas **e** inválidas; evento fora de ordem |
-| Query, schema, migration | Integração com PostgreSQL 16 real e todas as migrations |
+| Query, schema, migration | Integração com PostgreSQL 18 real e todas as migrations |
 | Rota/Action do admin | Integração: admin com 2FA passa; sem sessão, cliente e admin sem 2FA são negados |
 | Rota/Action da cliente | Integração: dona do recurso passa; outra cliente é negada |
 | Webhook | Assinatura válida/inválida, replay, duplicidade, evento fora de ordem |

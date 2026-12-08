@@ -21,6 +21,20 @@
       "source": "wshobson/agents",
       "sourceType": "github"
     },
+    "better-auth-best-practices": {
+      "commit": "20c9e88a5c007461a703f1c213572b073196113e",
+      "computedHash": "0c30be0e118c2b7a0c4c57bd9e63bf110c7e420a79ec6ce7997153f3b1e066ee",
+      "skillPath": "better-auth/best-practices/SKILL.md",
+      "source": "better-auth/skills",
+      "sourceType": "github"
+    },
+    "better-auth-security-best-practices": {
+      "commit": "20c9e88a5c007461a703f1c213572b073196113e",
+      "computedHash": "7a230edf3a24ce18162cb4379f59b6a19b8d24ca04db530609d0f15cede556dc",
+      "skillPath": "security/SKILL.md",
+      "source": "better-auth/skills",
+      "sourceType": "github"
+    },
     "brainstorming": {
       "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
       "computedHash": "a7424777b7f81e3eb9b4556d29fe233553736d8255780d3e1feea190fef61fef",
@@ -49,6 +63,20 @@
       "source": "addyosmani/agent-skills",
       "sourceType": "github"
     },
+    "drizzle-orm": {
+      "commit": "42289059901710441bfa8081c08c3a9f36b93f9c",
+      "computedHash": "9eafea0b4dfe7c9f6f617ba04d975d7c923f2a837e56ddd2f484919f6a65392e",
+      "skillPath": "skills/drizzle-orm/SKILL.md",
+      "source": "terminalskills/skills",
+      "sourceType": "github"
+    },
+    "email-and-password-best-practices": {
+      "commit": "20c9e88a5c007461a703f1c213572b073196113e",
+      "computedHash": "863886759f729081e265941f4f72c503835d55a1f34f6d63cebe6571159fff4a",
+      "skillPath": "better-auth/emailAndPassword/SKILL.md",
+      "source": "better-auth/skills",
+      "sourceType": "github"
+    },
     "find-skills": {
       "commit": "71e158fd4abf3aa2f1c9d51d06e83d74a1cfa862",
       "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
@@ -61,6 +89,34 @@
       "computedHash": "5d69191136d3a0d622ff3a4a07dfa96ec286326380946b8a5e335d5cb6f6b8bc",
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "next-bundle-optimizer": {
+      "commit": "4850cd5f14f623c5dda631000fa65e9c6e6c0298",
+      "computedHash": "db0acce362ff86c4816d769c6e323d86e0bc6ddb4abc4159f154c44405c3d3ea",
+      "skillPath": "skills/next-bundle-optimizer/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-cache-components-adoption": {
+      "commit": "4850cd5f14f623c5dda631000fa65e9c6e6c0298",
+      "computedHash": "9a51a4ba0eb8f3d842a2e96047739d0f8fd0308b75f1be8acd477e8349055cc3",
+      "skillPath": "skills/next-cache-components-adoption/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-performance": {
+      "commit": "4850cd5f14f623c5dda631000fa65e9c6e6c0298",
+      "computedHash": "fc8d90e3880f130af65f341c05abfc43995ec285bcf51e01449200c22de42787",
+      "skillPath": "skills/next-performance/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "playwright-best-practices": {
+      "commit": "0b75b5835a87de1fdd202ba965f3bc5a27738fdf",
+      "computedHash": "307ddb94325cf1975583839d7c3f41916e9ddf95ee8ee31f8a19610532c02e2c",
+      "skillPath": "playwright-best-practices/SKILL.md",
+      "source": "currents-dev/playwright-best-practices-skill",
       "sourceType": "github"
     },
     "security-and-hardening": {
@@ -145,6 +201,13 @@
       "computedHash": "bd95e41d66d76da9008893c9bc48c30f0a68f352cd2b00017767f5e4c129501d",
       "skillPath": "skills/vitest/SKILL.md",
       "source": "antfu/skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "e00cb826cd805a59a39694dc005b3b1264dae306d62e1ddb9df37047e98dda78",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     },
     "writing-plans": {

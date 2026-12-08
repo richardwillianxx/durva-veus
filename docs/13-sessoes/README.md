@@ -20,3 +20,4 @@ Passagem de trabalho entre agentes e o dev. Quem para com trabalho aberto deixa 
 | SES | Data | Tema | CHG |
 |---|---|---|---|
 | [SES-20261208-01](SES-20261208-01.md) | 08/12/2026 | Planejamento, design e criação do repositório; próximo: esqueleto do código (M1) | [CHG-20261208-01](../changelog/README.md#chg-20261208-01) |
+| [SES-20261208-02](SES-20261208-02.md) | 08/12/2026 | MVP desenvolvido (MOD-01..09); próximo: sandbox, homologação e conteúdo real | [CHG-20261208-03](../changelog/README.md#chg-20261208-03) |

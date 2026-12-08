@@ -34,23 +34,37 @@ flowchart LR
 9. UptimeRobot em `/api/health` e Sentry (SEG-33).
 
 ## Variáveis de ambiente
+A lista completa, com comentários, está em [`.env.example`](../../.env.example). Valores reais só no Coolify (SEG-20).
+
 | Variável | Pública? | Uso |
 |---|---|---|
-| `DATABASE_URL` | não | PostgreSQL |
+| `DATABASE_URL` | não | PostgreSQL (usuário sem superusuário) |
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | não | Autenticação |
-| `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET` | não | Mercado Pago |
-| `NEXT_PUBLIC_MP_PUBLIC_KEY` | sim | Bricks no navegador |
-| `MELHOR_ENVIO_TOKEN`, `MELHOR_ENVIO_ENV`, `STORE_ORIGIN_ZIP` | não | Frete |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | não | Login com Google (opcional) |
+| `MERCADO_PAGO_ACCESS_TOKEN`, `MERCADO_PAGO_WEBHOOK_SECRET` | não | Mercado Pago |
+| `NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY` | sim | Card Payment Brick |
+| `MELHOR_ENVIO_TOKEN`, `MELHOR_ENVIO_SANDBOX`, `MELHOR_ENVIO_SERVICE_IDS` | não | Frete e etiqueta |
+| `STORE_ORIGIN_ZIP`, `STORE_ORIGIN_NAME`, `STORE_ORIGIN_PHONE`, `STORE_ORIGIN_DOCUMENT`, `STORE_ORIGIN_ADDRESS`, `STORE_ORIGIN_NUMBER`, `STORE_ORIGIN_DISTRICT`, `STORE_ORIGIN_CITY`, `STORE_ORIGIN_STATE` | não | Remetente da etiqueta |
+| `GIFT_WRAP_CENTS`, `MAX_INSTALLMENTS`, `PIX_EXPIRATION_MINUTES` | não | Regras comerciais (PD-03; padrão 800, 6, 30) |
 | `RESEND_API_KEY`, `EMAIL_FROM` | não | E-mail |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | não | Aviso de venda |
-| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PUBLIC_BUCKET`, `R2_PUBLIC_URL` | não (exceto URL) | Fotos |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | não | Fotos |
+| `NEXT_PUBLIC_IMAGES_URL` | sim | Domínio público das fotos (entra na CSP e no `next/image`) |
 | `R2_BACKUP_BUCKET` + chaves próprias | não | Backups (só no job) |
-| `TURNSTILE_SECRET_KEY` / `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | não / sim | Anti-robô |
-| `SENTRY_DSN` | não | Erros |
-| `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID` | sim | Analytics (após consentimento) |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_SITE_URL` | sim | Loja |
+| `TURNSTILE_SECRET_KEY` / `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | não / sim | Anti-robô; **sem a chave secreta, produção recusa** checkout e contato |
+| `NEXT_PUBLIC_SENTRY_DSN` | sim | Erros (sem dados pessoais) |
+| `NEXT_PUBLIC_GA4_ID`, `NEXT_PUBLIC_META_PIXEL_ID` | sim | Analytics (após consentimento) |
+| `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_STORE_*`, `NEXT_PUBLIC_PRIVACY_EMAIL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_INSTAGRAM_URL` | sim | Loja e rodapé (PD-04) |
+| `CRON_SECRET` | não | Protege `/api/cron/expirar-pix` |
+| `RUN_MIGRATIONS` | não | `false` desliga as migrations automáticas ao subir |
 
-Um `.env.example` com essas chaves (sem valores) é criado junto com o esqueleto do código. Valores reais só no Coolify.
+`NEXT_PUBLIC_*` entram no bundle na hora do build: no Coolify, cadastre-as também como *build variables*.
+
+## Deploy no Coolify
+- Build pelo [`Dockerfile`](../../Dockerfile) (alvo final `runner`: Node 26, usuário sem root, `HEALTHCHECK` em `/api/health`).
+- Ao subir, a app aplica as migrations pendentes (`src/instrumentation-node.ts`). Uma instância só (AT-02).
+- Tarefa agendada no Coolify a cada 5 minutos: `curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/expirar-pix`.
+- Webhook no painel do Mercado Pago: `https://<domínio>/api/webhooks/mercado-pago`, evento "Pagamentos", com a chave secreta em `MERCADO_PAGO_WEBHOOK_SECRET`.
 
 ## Custos
 Ver [`escopo-e-marcos.md`](../00-contexto/escopo-e-marcos.md#custos-dezembro-de-2026).

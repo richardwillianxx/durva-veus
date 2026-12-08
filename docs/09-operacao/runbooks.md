@@ -19,8 +19,8 @@
 5. Testar `/api/health`, uma página de véu, login do admin e uma cotação de frete.
 
 ## Runbook — Criar a conta admin
-1. Rodar o script de seed do admin (a criar no M1) com o e-mail da dona; ele cria o usuário com `role = admin` e envia o link para definir senha.
-2. No primeiro acesso, a dona ativa o 2FA (obrigatório) e guarda os códigos de recuperação.
+1. No terminal do container da app (Coolify) ou com a imagem `tools` do Dockerfile: `ADMIN_EMAIL=... ADMIN_NAME="..." ADMIN_PASSWORD='senha com 14+ caracteres' pnpm admin:create`. O script cria (ou promove) a conta com `role = admin` e e-mail verificado.
+2. A dona entra em `/admin/entrar`; o painel exige ativar o 2FA (chave no app autenticador) e mostra os códigos de recuperação, que ela guarda fora do celular. Depois, ela troca a senha em "Esqueci minha senha".
 3. Registrar no CHG (sem dados pessoais).
 
 ## Runbook — Incidente com dados pessoais
@@ -37,12 +37,12 @@
 
 ## Runbook — Webhook do Mercado Pago falhou ou atrasou
 1. Ver no painel do Mercado Pago o status do pagamento e as tentativas de notificação.
-2. No painel da loja, o pedido continua `awaiting_payment`; usar a ação de reconsulta (consulta a API, idempotente) em vez de marcar como pago à mão.
+2. No painel da loja, o pedido continua `awaiting_payment`; usar **"Reconsultar pagamento"** no detalhe do pedido (consulta a API, idempotente) em vez de marcar como pago à mão. A rotina `/api/cron/expirar-pix` também confere o Mercado Pago antes de cancelar um Pix vencido.
 3. Se o pagamento estiver aprovado e o estoque acabou, seguir RN-05-004 (revisão e reembolso).
 
 ## Runbook — Etiqueta do Melhor Envio não gerou
 1. Conferir saldo da conta Melhor Envio e dados do pedido (CEP, peso, medidas, CPF).
-2. Tentar de novo pelo painel (a ação é idempotente).
+2. Tentar de novo pelo painel (a ação é idempotente: retoma do passo em que parou, sem comprar outra etiqueta). Conferir também o endereço de remetente (`STORE_ORIGIN_*`).
 3. Persistindo, gerar manualmente no site do Melhor Envio e colar o código de rastreio no pedido.
 
 ## Runbook — Site fora do ar
@@ -50,3 +50,8 @@
 2. Conferir banco (container no ar, disco cheio?), memória da VPS, status da Cloudflare.
 3. Reverter para o deploy anterior no Coolify se o problema começou após um deploy.
 4. Registrar o ocorrido num CHG.
+
+## Runbook — Pedido marcado "revisar"
+1. Aparece quando o pagamento foi aprovado sem estoque suficiente, chegou depois do cancelamento (Pix pago tarde) ou houve contestação/reembolso feito fora do painel.
+2. Falar com a cliente: repor o véu, oferecer outro ou cancelar com reembolso pelo painel (RN-05-004).
+3. Depois de resolver, usar "Marcar revisão como resolvida" (fica na auditoria).

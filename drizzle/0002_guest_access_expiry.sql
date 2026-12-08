@@ -1,0 +1,1 @@
+ALTER TABLE "orders" ADD COLUMN "guest_access_expires_at" timestamp with time zone;

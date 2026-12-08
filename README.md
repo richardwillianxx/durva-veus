@@ -4,7 +4,7 @@ Loja online da **Durva Véus**: véus para missa, noivas, primeira comunhão e i
 
 ## Status
 
-Planejamento e design concluídos em 08/12/2026. Desenvolvimento do MVP em andamento. Veja a [última sessão](docs/13-sessoes/README.md) para saber onde o trabalho parou.
+MVP (MOD-01..09) desenvolvido em 08/12/2026; falta o conteúdo real, as contas de produção e a revisão jurídica (pendências PD-01..06). Veja a [última sessão](docs/13-sessoes/README.md) para saber onde o trabalho parou.
 
 ## Stack
 
@@ -20,7 +20,15 @@ Detalhes e versões: [`docs/02-arquitetura/stack.md`](docs/02-arquitetura/stack.
 
 ## Rodar localmente
 
-> O código ainda não foi criado. Os comandos previstos estão em [`.claude/CLAUDE.md` §6.5](.claude/CLAUDE.md#65-comandos-alvo-atualize-quando-o-projeto-existir).
+```bash
+corepack enable && pnpm install
+cp .env.example .env.local
+docker compose up -d --wait
+pnpm db:migrate && pnpm db:seed
+pnpm dev
+```
+
+Testes e demais comandos: [`.claude/CLAUDE.md` §6.5](.claude/CLAUDE.md#65-comandos).
 
 ## Licença
 

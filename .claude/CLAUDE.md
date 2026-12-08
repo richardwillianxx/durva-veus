@@ -52,28 +52,32 @@ Contexto: [`docs/00-contexto/visao-geral.md`](../docs/00-contexto/visao-geral.md
 | Histórico de mudanças (CHG) | [`docs/changelog/README.md`](../docs/changelog/README.md) |
 | Modelos de documentos | [`docs/templates/README.md`](../docs/templates/README.md) |
 
-### 2.1 Estrutura do repositório (alvo)
+### 2.1 Estrutura do repositório
 
 ```
 src/
   app/
-    (loja)/            páginas públicas: home, catálogo, véu, carrinho, checkout, conta, institucionais
-    admin/             painel da dona (protegido, 2FA)
-    api/               Route Handlers: webhooks (Mercado Pago), frete, uploads, health
+    (loja)/            loja: home, véus, coleções, busca, véu, carrinho, checkout, pedido/[id], conta, entrar, institucionais, políticas
+    admin/             entrar, 2fa (ativação) e (painel)/ — resumo, pedidos, véus, avaliações, clientes, auditoria (exige 2FA)
+    api/               auth, health, webhooks/mercado-pago, uploads/assinar, conta/exportar, merchant-feed, cron/expirar-pix
+    sitemap.ts robots.ts
   server/
-    db/                schema Drizzle, cliente, migrations (drizzle/)
-    modules/           regras por módulo (catalogo, carrinho, pedidos, pagamentos, frete, contas, avaliacoes, admin)
-    integrations/      clientes Mercado Pago, Melhor Envio, Resend, Telegram, R2
-    auth/              Better Auth (config, sessões, 2FA, autorização)
-  components/          UI (shadcn/ui + componentes da marca)
-  lib/                 utilitários (dinheiro, datas, validação Zod)
+    db/                cliente (pool) e schema Drizzle (auth, catalog, orders, account)
+    modules/           catalogo, pedidos (preço, checkout, estados, webhook, Pix, acesso, arrependimento), frete,
+                       contas (LGPD, endereços), avaliacoes, notificacoes, admin (pedidos, etiqueta, véus, auditoria)
+    integrations/      mercado-pago, email (Resend), telegram, r2, turnstile
+    auth/              Better Auth (index), regras puras (policy) e guardas (guards)
+    lib/               limite de requisições, IP, hash/tokens
+  components/          ui/ (base), brand/ (logo), loja/, auth/, admin/
+  content/             textos das políticas
+  lib/                 dinheiro, validação, carrinho, cookies, cabeçalhos de segurança, Sentry
+  instrumentation*.ts  Sentry e migrations ao subir
+drizzle/               migrations SQL versionadas (geradas + personalizadas)
+scripts/               migrate, seed (só dev), create-admin
 tests/
-  unit/  integration/  e2e/ (Playwright)
-docs/                  documentação (esta estrutura)
-.github/               PR template e workflows de CI
+  unit/  integration/ (PostgreSQL real)  e2e/ (Playwright + axe)
+Dockerfile, compose.yaml (PostgreSQL 18 local), .github/workflows/ci.yml
 ```
-
-O esqueleto do código ainda não existe: ele é a primeira tarefa de desenvolvimento ([SES-20261208-01](../docs/13-sessoes/SES-20261208-01.md)). Atualize esta seção quando a estrutura real mudar.
 
 ---
 
@@ -236,18 +240,22 @@ Os cenários **TO-01..TO-20** de [`testes-obrigatorios.md`](../docs/07-qualidade
 - Regras de domínio (`src/server/modules`): ≥ 80% de linhas · pagamentos, pedidos e autorização: ≥ 90%.
 - Componentes: ≥ 70%. A cobertura nunca cai em relação à `main`.
 
-### 6.5 Comandos (alvo; atualize quando o projeto existir)
+### 6.5 Comandos
 ```bash
-pnpm install
-pnpm dev                    # desenvolvimento
-pnpm lint && pnpm typecheck
-pnpm test                   # Vitest (unitário + integração)
-pnpm test:e2e               # Playwright
+corepack enable && pnpm install
+cp .env.example .env.local           # preencha; nunca faça commit
+docker compose up -d --wait          # PostgreSQL 18 local
+pnpm db:migrate && pnpm db:seed      # migrations + véus de exemplo (seed só fora de produção)
+pnpm dev                             # http://localhost:3000
+pnpm lint && pnpm typecheck && pnpm format:check
+pnpm test                            # unit + componentes + integração (exige DATABASE_URL_TEST, banco é recriado)
+pnpm test:coverage
 pnpm build
-pnpm db:generate            # drizzle-kit generate (nova migration)
-pnpm db:migrate             # aplica migrations
-docker compose up -d --wait # PostgreSQL local
+pnpm test:e2e                        # Playwright (sobe `pnpm start`; ou E2E_BASE_URL=...); PW_CHROMIUM_PATH se o navegador já estiver instalado
+pnpm db:generate --name <nome>       # nova migration a partir do schema (nunca `drizzle-kit push` em produção)
+ADMIN_EMAIL=... ADMIN_NAME=... ADMIN_PASSWORD=... pnpm admin:create
 ```
+Os testes de integração apagam e recriam o schema do banco de `DATABASE_URL_TEST`: use um banco só de testes.
 
 ---
 

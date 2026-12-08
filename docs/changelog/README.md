@@ -14,6 +14,7 @@
 |---|---|---|---|
 | [CHG-20261208-01](#chg-20261208-01) | 08/12/2026 | `docs`, `chore` | Criação do repositório: `docs/` completo, `CLAUDE.md`, `AGENTS.md`, skills e template de PR |
 | [CHG-20261208-02](#chg-20261208-02) | 08/12/2026 | `chore(agentes)`, `docs` | 9 skills novas (Better Auth, Drizzle, Playwright, Next.js, diretrizes de UI) e versões da stack fixadas (AT-10: Node 26, Next 16.5, TypeScript 6.0, PostgreSQL 18) |
+| [CHG-20261208-03](#chg-20261208-03) | 08/12/2026 | `feat`, `test`, `chore`, `docs` | MVP completo (MOD-01..09): loja, checkout com Mercado Pago, frete Melhor Envio, conta e LGPD, avaliações, painel com 2FA, SEO, testes TO-01..20 |
 
 ---
 
@@ -73,3 +74,38 @@ Não se aplica (sem código). Links internos conferidos por script.
 ### Pendências e riscos
 - No M1, conferir se o `AGENTS.md`/`CLAUDE.md` gerados pelo `next dev` conflitam com os do projeto.
 - TypeScript fica na 6.0 até o `eslint-config-next` aceitar a 7.
+
+<a id="chg-20261208-03"></a>
+## CHG-20261208-03 — MVP da loja (MOD-01..09)
+
+| Campo | Valor |
+|---|---|
+| Data | 2026-12-08 |
+| Tipo | `feat`, `test`, `chore(deploy)`, `docs` |
+| Escopo | código inteiro (`src/`, `drizzle/`, `tests/`, `scripts/`, `Dockerfile`, CI) e documentação afetada |
+| IDs relacionados | MOD-01..09, LOJ-01..14, ADM-01..07, RN-01-001..RN-09-003, TO-01..20, SEG-07, SEG-11..27, AT-11 (proposta), PD-07, PD-08, DV-01 |
+| Autor | Claude (pedido do Richard: "pode ir desenvolvendo tudo, cada tarefa um commit") |
+| Skills utilizadas | `supabase-postgres-best-practices`, `drizzle-orm`, `better-auth-best-practices` |
+| Branch / PR | `feat/mvp`, 23 commits (um por tarefa) |
+
+### O que mudou
+- **Base:** Next.js 16 + TypeScript 6 + Tailwind 4, design Minimalista (Jost local), ESLint/Prettier, Vitest (unit, componentes, integração com PostgreSQL real), Playwright + axe, CI com `postgres:18`.
+- **Dados:** schema Drizzle (24 tabelas) e 4 migrations; `CHECK` do total do pedido, da retirada e do estoque; auditoria e histórico só de inclusão; busca sem acento.
+- **Loja:** home, catálogo com filtros e "carregar mais", busca, página do véu (galeria, variações, frete, guia de medidas, avaliações, JSON-LD), carrinho recalculado no servidor, checkout (Pix e Card Brick), página do pedido com QR do Pix e arrependimento.
+- **Pagamentos e frete:** criação idempotente do pedido; webhook com assinatura + consulta à API; baixa atômica de estoque; expiração do Pix; reembolso confirmado pelo Mercado Pago; cotação e etiqueta do Melhor Envio sem compra dupla.
+- **Conta e LGPD:** senha, link mágico, recuperação; meus pedidos, endereços, meus dados (corrigir, baixar JSON, excluir com anonimização), consentimentos; banner de cookies (GA4/Pixel só após aceite); políticas em rascunho.
+- **Painel:** 2FA obrigatório, resumo, pedidos (filtros, busca, ações), véus (fotos no R2, variações, estoque com motivo), avaliações, clientes/LGPD, auditoria, script `admin:create`.
+- **Operação:** Dockerfile sem root com healthcheck, migrations ao subir, Sentry sem dados pessoais, rotina de Pix, aviso no Telegram.
+- **Docs:** `CLAUDE.md` §2.1 e §6.5, `README.md`, modelo de dados, API, infra, runbooks, testes obrigatórios, LGPD, pendências (PD-07, PD-08, DV-01), AT-11.
+
+### Por quê
+Entregar o MVP planejado em 08/12/2026, seguindo as decisões AT-01..10 e as regras de segurança e LGPD.
+
+### Testes executados
+- `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm build`: sem erros.
+- `pnpm test`: **164 testes verdes** (unitários, componentes e integração em PostgreSQL 16 local; o CI usa PostgreSQL 18). Regras de domínio (`src/server/modules`): 91% das linhas; pedidos/pagamentos: 92,5%.
+- `pnpm test:e2e` (celular 390, tablet 820, notebook 1280): **39 verdes, 3 pulados** (pagamento real exige o sandbox do Mercado Pago).
+- Verificação manual no navegador: compra até o pedido, painel com ativação de 2FA e login exigindo o código.
+
+### Testes alterados
+Nenhum teste existente foi afrouxado. Testes ajustados durante o trabalho: dados de teste (IDs únicos do Mercado Pago, admin real para chaves estrangeiras) e o payload do cartão passou a ser estrito (agora recusa `cardNumber`/`securityCode`).

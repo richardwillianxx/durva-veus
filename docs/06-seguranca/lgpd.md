@@ -31,16 +31,18 @@
 Mercado Pago (pagamento) · Melhor Envio e transportadoras (entrega) · Resend (e-mail) · Cloudflare (borda, arquivos) · Hostinger (servidor) · Sentry (erros, sem dados pessoais) · Google e Meta (somente com consentimento) · Telegram (primeiro nome no aviso à dona). A lista entra na Política de Privacidade.
 
 ## Requisitos no site
-- [ ] Política de Privacidade em linguagem simples (dados, finalidade, base legal, operadores, retenção, direitos, contato).
-- [ ] Política de Cookies e banner com **recusar tão fácil quanto aceitar**; GA4 e Pixel só após aceite (RN-09-002).
-- [ ] Consentimentos com caixas desmarcadas e registro em `consents` (o quê, quando, versão da política).
-- [ ] Página "Meus dados": ver, corrigir, baixar (JSON), excluir conta (anonimização), revogar consentimentos.
-- [ ] Canal de privacidade: e-mail dedicado (ex.: privacidade@durvaveus.com.br) publicado na política.
+
+Implementados em [CHG-20261208-03](../changelog/README.md#chg-20261208-03); os textos são rascunho até a revisão jurídica (PD-06) e o rodapé depende da PD-04.
+- [x] Política de Privacidade em linguagem simples (dados, finalidade, base legal, operadores, retenção, direitos, contato).
+- [x] Política de Cookies e banner com **recusar tão fácil quanto aceitar**; GA4 e Pixel só após aceite (RN-09-002).
+- [x] Consentimentos com caixas desmarcadas e registro em `consents` (o quê, quando, versão da política).
+- [x] Página "Meus dados": ver, corrigir, baixar (JSON), excluir conta (anonimização), revogar consentimentos.
+- [x] Canal de privacidade: e-mail dedicado (ex.: privacidade@durvaveus.com.br) publicado na política.
 - [ ] Rodapé com nome, CNPJ ou CPF, endereço e e-mail ([PD-04](../00-contexto/pendencias.md#pd-04--mei-e-dados-do-rodapé)).
-- [ ] Política de Trocas e Devoluções com o arrependimento de 7 dias e o passo a passo pelo site.
-- [ ] Termos de Uso.
-- [ ] Resumo do pedido antes de pagar e e-mail de confirmação imediato.
-- [ ] Atendimento eletrônico (contato + WhatsApp) com resposta em até 5 dias.
+- [x] Política de Trocas e Devoluções com o arrependimento de 7 dias e o passo a passo pelo site.
+- [x] Termos de Uso.
+- [x] Resumo do pedido antes de pagar e e-mail de confirmação imediato.
+- [x] Atendimento eletrônico (contato + WhatsApp) com resposta em até 5 dias.
 
 ## Direitos da titular — como atender
 | Pedido | Como | Prazo interno |

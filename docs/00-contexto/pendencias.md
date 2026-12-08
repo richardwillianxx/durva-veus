@@ -38,9 +38,19 @@
 ### PD-06 — Revisão jurídica das políticas
 - Política de privacidade, cookies, trocas e devoluções, termos de uso revisados por advogado antes do lançamento.
 
+### PD-07 — Valores provisórios no código
+- Embalagem de presente R$ 8,00 (`GIFT_WRAP_CENTS`), até 6 parcelas (`MAX_INSTALLMENTS`) e Pix válido por 30 minutos (`PIX_EXPIRATION_MINUTES`) são **valores de teste** até a dona responder a PD-03. Mudam por variável de ambiente, sem código.
+- Textos com `[... — PD-03]` (história, medidas, troca) e rodapé com `[... — PD-04]` precisam do conteúdo real.
+
+### PD-08 — Rastreio automático
+- O código de rastreio é informado pela dona ao marcar "enviado"; a atualização automática do status pelo Melhor Envio (webhook de rastreio) ficou para depois do lançamento. Confirmar se é necessária já no MVP.
+
 ## Divergências abertas
 
-Nenhuma.
+### DV-01 — Estoque "reservado" no Pix
+- **RN-03-003** fala em liberar "o estoque reservado" quando o Pix expira; **RN-05-004** diz que o estoque só baixa quando o pedido vira pago.
+- **Implementado:** RN-05-004 (sem reserva). Pedido com Pix pendente não segura estoque; se faltar na aprovação, o pedido vai para revisão.
+- **Pergunta:** manter assim ou reservar estoque durante os 30 minutos do Pix?
 
 ## Fechadas
 

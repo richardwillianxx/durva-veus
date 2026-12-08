@@ -7,7 +7,10 @@ import { getSession } from "@/server/auth/guards";
 import { getOrderForViewer, orderCookieName } from "@/server/modules/pedidos/access";
 import { ORDER_STATUS_LABEL } from "@/server/modules/pedidos/states";
 import { canRequestReturn, returnDeadline } from "@/server/modules/pedidos/returns";
-import { CopyButton, ReturnRequest, StatusPoller } from "./client";
+import { and, eq } from "drizzle-orm";
+import { db } from "@/server/db";
+import { reviews } from "@/server/db/schema";
+import { CopyButton, ReturnRequest, ReviewForm, StatusPoller } from "./client";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Seu pedido", robots: { index: false, follow: false } };
@@ -31,6 +34,21 @@ export default async function PedidoPage({ params, searchParams }: PageProps<"/p
   });
   if (!view) notFound();
   const { order, items, payment, shipment } = view;
+  const reviewed =
+    order.status === "delivered"
+      ? new Set(
+          (
+            await db
+              .select({ productId: reviews.productId })
+              .from(reviews)
+              .where(and(eq(reviews.orderId, order.id)))
+          ).map((r) => r.productId),
+        )
+      : new Set<string>();
+  const toReview =
+    order.status === "delivered"
+      ? [...new Map(items.map((i) => [i.productId, i])).values()].filter((i) => !reviewed.has(i.productId))
+      : [];
   const waitingPix =
     order.status === "awaiting_payment" &&
     payment?.method === "pix" &&
@@ -151,6 +169,21 @@ export default async function PedidoPage({ params, searchParams }: PageProps<"/p
           </div>
         </dl>
       </section>
+
+      {toReview.length > 0 && (
+        <section className="mt-10 flex flex-col gap-3">
+          <h2 className="text-xs tracking-[0.2em] uppercase">Conte o que achou</h2>
+          {toReview.map((i) => (
+            <ReviewForm
+              key={i.productId}
+              orderId={order.id}
+              productId={i.productId}
+              productName={i.productName}
+              token={tokenFromLink}
+            />
+          ))}
+        </section>
+      )}
 
       <p className="text-muted-foreground mt-10 text-sm">
         Enviamos os detalhes para o seu e-mail. Dúvidas?{" "}

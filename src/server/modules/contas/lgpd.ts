@@ -146,16 +146,14 @@ export async function deleteMyAccount(userId: string) {
       .update(consents)
       .set({ email: null })
       .where(or(eq(consents.userId, userId), eq(consents.email, user.email)));
-    await tx
-      .insert(consents)
-      .values(
-        (["newsletter", "stock_alert"] as const).map((type) => ({
-          userId,
-          type,
-          granted: false,
-          policyVersion: commerce.policyVersion,
-        })),
-      );
+    await tx.insert(consents).values(
+      (["newsletter", "stock_alert"] as const).map((type) => ({
+        userId,
+        type,
+        granted: false,
+        policyVersion: commerce.policyVersion,
+      })),
+    );
     await tx.delete(addresses).where(eq(addresses.userId, userId));
     await tx.delete(favorites).where(eq(favorites.userId, userId));
     await tx.delete(sessions).where(eq(sessions.userId, userId));

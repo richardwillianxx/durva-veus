@@ -69,18 +69,16 @@ describe("LGPD: meus dados", () => {
 
   it("TO-15 deve anonimizar dados pessoais e manter pedidos e pagamentos", async () => {
     const maria = await seedUser();
-    await db
-      .insert(addresses)
-      .values({
-        userId: maria.id,
-        recipientName: "Maria",
-        zipCode: "20040002",
-        street: "Rua A",
-        number: "1",
-        district: "Centro",
-        city: "Rio",
-        state: "RJ",
-      });
+    await db.insert(addresses).values({
+      userId: maria.id,
+      recipientName: "Maria",
+      zipCode: "20040002",
+      street: "Rua A",
+      number: "1",
+      district: "Centro",
+      city: "Rio",
+      state: "RJ",
+    });
     const orderId = await seedOrder(maria.id);
     const guestOrderId = await seedOrder(null); // mesmo e-mail, sem conta
 

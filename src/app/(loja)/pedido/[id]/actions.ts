@@ -35,3 +35,21 @@ export async function requestReturnAction(input: unknown) {
   }
   return result;
 }
+
+/** Avaliação a partir do pedido entregue (RN-07-001). Acesso conferido pelo pedido. */
+export async function submitReviewAction(input: unknown, token: string | null) {
+  const { reviewSchema, submitReview } = await import("@/server/modules/avaliacoes/reviews");
+  const parsed = reviewSchema.safeParse(input);
+  if (!parsed.success)
+    return { ok: false as const, message: parsed.error.issues[0]?.message ?? "Dados inválidos." };
+  const session = await getSession();
+  const cookieToken = (await cookies()).get(orderCookieName(parsed.data.orderId))?.value ?? null;
+  const view = await getOrderForViewer(parsed.data.orderId, {
+    userId: session?.user.id ?? null,
+    token: token ?? cookieToken,
+  });
+  if (!view) return { ok: false as const, message: "Pedido não encontrado." };
+  const r = await submitReview(parsed.data, session?.user.id ?? null);
+  if (r.ok) revalidatePath(`/pedido/${parsed.data.orderId}`);
+  return r;
+}

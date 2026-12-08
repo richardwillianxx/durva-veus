@@ -4,6 +4,12 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { BuyBox } from "@/components/loja/buy-box";
 import { Gallery } from "@/components/loja/gallery";
 import { Stars } from "@/components/loja/stars";
+import { FavoriteButton } from "@/components/loja/favorite-button";
+import { StockAlertForm } from "@/components/loja/stock-alert-form";
+import { and, eq } from "drizzle-orm";
+import { db } from "@/server/db";
+import { favorites } from "@/server/db/schema";
+import { getSession } from "@/server/auth/guards";
 import { commerce } from "@/lib/config";
 import { site } from "@/lib/site";
 import { findRedirect, getProductBySlug, type ProductDetail } from "@/server/modules/catalogo/queries";
@@ -72,6 +78,15 @@ function productJsonLd(p: ProductDetail) {
 
 export default async function VeuPage({ params }: PageProps<"/veus/[slug]">) {
   const p = await load((await params).slug);
+  const session = await getSession();
+  const isFavorite = session
+    ? (
+        await db
+          .select()
+          .from(favorites)
+          .where(and(eq(favorites.userId, session.user.id), eq(favorites.productId, p.id)))
+      ).length > 0
+    : false;
   const jsonLd = JSON.stringify(productJsonLd(p)).replace(/</g, "\\u003c");
 
   return (
@@ -85,7 +100,10 @@ export default async function VeuPage({ params }: PageProps<"/veus/[slug]">) {
         <div className="flex flex-col gap-6">
           <div>
             <p className="text-muted-foreground text-xs tracking-[0.2em] uppercase">{p.category.name}</p>
-            <h1 className="mt-1 text-2xl font-light lg:text-3xl">{p.name}</h1>
+            <div className="mt-1 flex items-start justify-between gap-4">
+              <h1 className="text-2xl font-light lg:text-3xl">{p.name}</h1>
+              <FavoriteButton productId={p.id} initial={isFavorite} slug={p.slug} />
+            </div>
             {p.reviewAverage && (
               <a href="#avaliacoes" className="mt-2 flex items-center gap-2 text-sm">
                 <Stars value={p.reviewAverage} /> ({p.reviewCount})
@@ -101,7 +119,7 @@ export default async function VeuPage({ params }: PageProps<"/veus/[slug]">) {
               stock: v.stock,
             }))}
             maxInstallments={commerce.maxInstallments}
-            stockAlert={null}
+            stockAlert={<StockAlertForm productId={p.id} />}
           />
           <ul className="border-border text-muted-foreground flex flex-col gap-1 border-y py-4 text-sm">
             <li>Entrega para todo o Brasil — calcule o frete no carrinho</li>

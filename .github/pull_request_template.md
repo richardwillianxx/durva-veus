@@ -9,12 +9,14 @@ Item que não se aplica: marque e escreva "não se aplica" com o motivo.
 ## O que muda e por quê
 
 ## IDs cobertos
+
 - Módulos / telas (MOD, LOJ, ADM):
 - Regras de negócio (RN):
 - Testes obrigatórios (TO):
 - Segurança (SEG) / decisões (AT, DC):
 
 ## Testes executados
+
 - [ ] Teste escrito antes da implementação e visto falhando
 - [ ] `describe` com o ID coberto (RN, TO)
 - [ ] Nenhum teste apagado, desativado ou afrouxado
@@ -26,6 +28,7 @@ cole aqui o resumo da execução
 ```
 
 ## Segurança e LGPD
+
 - [ ] Autorização conferida no servidor (admin com 2FA; cliente dona do recurso), com teste permitido e negado
 - [ ] Dinheiro em centavos e recalculado no servidor (se houver)
 - [ ] Nenhum dado pessoal novo sem atualizar `docs/06-seguranca/lgpd.md`; nenhum dado pessoal em log
@@ -33,6 +36,7 @@ cole aqui o resumo da execução
 - [ ] `security-review` feito se toca autorização, pagamentos, webhooks, uploads ou dados pessoais
 
 ## Documentação (matriz do CLAUDE.md §7)
+
 - [ ] CHG criado em `docs/changelog/README.md` → CHG-AAAAMMDD-nn
 - [ ] Docs afetados atualizados (liste):
 - [ ] Decisão nova: ADR + linha no `registro-de-decisoes.md`

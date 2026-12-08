@@ -5,7 +5,16 @@ const config = [
   ...nextCoreWebVitals,
   ...nextTypescript,
   {
-    ignores: [".next/**", "node_modules/**", "coverage/**", "playwright-report/**", "drizzle/**", ".agents/**", ".claude/**", "next-env.d.ts"],
+    ignores: [
+      ".next/**",
+      "node_modules/**",
+      "coverage/**",
+      "playwright-report/**",
+      "drizzle/**",
+      ".agents/**",
+      ".claude/**",
+      "next-env.d.ts",
+    ],
   },
 ];
 export default config;

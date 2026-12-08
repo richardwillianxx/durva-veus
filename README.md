@@ -27,6 +27,7 @@ docker compose up -d --wait
 pnpm db:migrate && pnpm db:seed
 pnpm dev
 ```
+
 Testes e demais comandos: [`.claude/CLAUDE.md` §6.5](.claude/CLAUDE.md#65-comandos).
 
 ## Licença

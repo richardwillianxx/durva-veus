@@ -33,7 +33,7 @@ flowchart LR
   CF --> VPS[VPS Hostinger<br/>Coolify]
   subgraph VPS
     APP[Next.js<br/>loja + admin + API]
-    DB[(PostgreSQL 16)]
+    DB[(PostgreSQL 18)]
     APP --> DB
   end
   APP --> MP[Mercado Pago<br/>Pix e cartão]

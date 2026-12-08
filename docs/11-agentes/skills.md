@@ -1,6 +1,6 @@
 # Skills do projeto
 
-> **Status:** vigente — 08/12/2026 ([CHG-20261208-01](../changelog/README.md#chg-20261208-01)). Registro oficial das skills. Mapa de uso rápido: [`CLAUDE.md` §5.3](../../.claude/CLAUDE.md#53-mapa-rápido-situação--skill-na-ordem-de-uso).
+> **Status:** vigente — 08/12/2026 ([CHG-20261208-01](../changelog/README.md#chg-20261208-01), [CHG-20261208-02](../changelog/README.md#chg-20261208-02)). Registro oficial das skills. Mapa de uso rápido: [`CLAUDE.md` §5.3](../../.claude/CLAUDE.md#53-mapa-rápido-situação--skill-na-ordem-de-uso).
 
 ## 1. Onde ficam
 - `.agents/skills/<nome>/`: cópia versionada de cada skill (lida por qualquer agente).
@@ -8,7 +8,7 @@
 - `.claude/skills/security-audit/`: skill local (sem link).
 - `skills-lock.json`: origem, commit e hash de cada skill instalada (o mesmo formato do CLI `skills`).
 
-As 22 skills vieram do repositório Oggi Sorvetes, do mesmo autor, com as versões já travadas lá. Foram mantidas só as que servem à stack da Durva (sem Java, Spring, AWS, React Router ou Vite).
+São 31 skills: 22 vieram do repositório Oggi Sorvetes, do mesmo autor, com as versões já travadas lá (mantidas só as que servem à stack da Durva; sem Java, Spring, AWS, React Router ou Vite), e 9 foram baixadas dos repositórios de origem em 08/12/2026 (CHG-20261208-02), depois de revisar o conteúdo: nenhuma tem script executável. O `computedHash` dessas 9 é o SHA-256 dos arquivos da pasta, calculado na instalação manual.
 
 ## 2. Skills instaladas
 
@@ -36,6 +36,15 @@ As 22 skills vieram do repositório Oggi Sorvetes, do mesmo autor, com as versõ
 | `improve-codebase-architecture` | mattpocock/skills | Revisão de arquitetura (**só o humano chama**) | — |
 | `caveman` | JuliusBrussee/caveman | Respostas curtas no chat, quando pedido | Arquivos e documentação |
 | `find-skills` | vercel-labs/skills | Sugerir skill quando nenhuma cobre a tarefa | Instalar sem aprovação |
+| `better-auth-best-practices` | better-auth/skills | Configuração do Better Auth (servidor, cliente, adaptador Drizzle, sessões, plugins) | Trocar Better Auth por outra lib |
+| `better-auth-security-best-practices` | better-auth/skills | Rate limit, segredo, CSRF, origens confiáveis, cookies, auditoria de login | — |
+| `email-and-password-best-practices` | better-auth/skills | Verificação de e-mail, recuperação de senha, política de senha | OAuth social (não usamos no MVP) |
+| `drizzle-orm` | terminalskills/skills | Schema, queries, transações e migrations com Drizzle 0.45 / drizzle-kit 0.31 | `drizzle-kit push` em produção; linha 1.0-rc |
+| `playwright-best-practices` | currents-dev/playwright-best-practices-skill | E2E, testes estáveis, axe, CI, mocks de API, autenticação nos testes | Testes unitários (use `vitest`) |
+| `web-design-guidelines` | vercel-labs/agent-skills | Revisão de UI: acessibilidade, UX, boas práticas de interface | Baixar regras novas sem aprovação (o arquivo de regras já vem em `references/`) |
+| `next-cache-components-adoption` | vercel/next.js | Ligar Cache Components e resolver as rotas que bloqueiam | Projeto sem Cache Components ligado sem decisão |
+| `next-performance` | vercel/next.js | Ponto de partida quando uma rota ou navegação está lenta | — |
+| `next-bundle-optimizer` | vercel/next.js | Reduzir JavaScript enviado ao navegador | — |
 | `security-audit` (local) | projeto | Auditoria completa (**só se pedida**) | Revisão rotineira |
 
 ## 3. Regras do projeto por skill
@@ -49,14 +58,11 @@ As 22 skills vieram do repositório Oggi Sorvetes, do mesmo autor, com as versõ
 ## 4. Skills recomendadas (ainda não instaladas)
 Instalar só com aprovação do humano, conferindo nome exato e auditorias em skills.sh ([`CLAUDE.md` §5.6](../../.claude/CLAUDE.md#56-instalar-ou-remover-skills)):
 
-| Necessidade | Onde procurar |
+| Necessidade | Situação |
 |---|---|
-| Boas práticas do Next.js (App Router, cache, Server Actions) | vercel-labs (skills de Next.js) |
-| Boas práticas do Better Auth (além do 2FA) | better-auth/skills |
-| Drizzle ORM | buscar com `find-skills` |
-| Playwright (E2E e responsividade) | buscar com `find-skills` |
-| Acessibilidade e diretrizes de interface web | vercel-labs/agent-skills |
-| SEO técnico | buscar com `find-skills` |
+| Boas práticas gerais do Next.js | **Não é mais skill**: a partir do Next.js 16.3 o `next dev` gera `AGENTS.md`/`CLAUDE.md` com a documentação da versão instalada (`next/dist/docs/`). Conferir no M1 como convive com os arquivos do projeto (AT-10) |
+| `next-dev-loop` (vercel/next.js) | Não instalada: depende do `agent-browser` e do MCP do Next.js; reavaliar no M1 |
+| SEO técnico | Nenhuma skill de fonte confiável escolhida; seguir [`modulos.md` MOD-09](../01-requisitos/modulos.md#mod-09--conteúdo-seo-e-institucional) |
 
 ## 5. Como instalar (quando aprovado)
 ```bash

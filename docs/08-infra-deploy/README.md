@@ -5,9 +5,9 @@
 ## Ambientes
 | Ambiente | Onde | Banco | Integrações |
 |---|---|---|---|
-| Local | Máquina do dev (`pnpm dev` + `docker compose`) | PostgreSQL 16 em Docker | Sandbox |
+| Local | Máquina do dev (`pnpm dev` + `docker compose`) | PostgreSQL 18 em Docker | Sandbox |
 | Staging | VPS (app separada no Coolify, subdomínio `staging.`) | Banco próprio | Sandbox |
-| Produção | VPS Hostinger KVM 2, São Paulo | PostgreSQL 16 em Docker (rede interna) | Contas da dona |
+| Produção | VPS Hostinger KVM 2, São Paulo | PostgreSQL 18 em Docker (rede interna) | Contas da dona |
 
 ## Arquitetura de produção
 ```mermaid
@@ -15,7 +15,7 @@ flowchart LR
   U[Clientes] --> CF[Cloudflare<br/>DNS, SSL strict, WAF, cache]
   CF -->|só IPs da Cloudflare| T[Traefik/Caddy do Coolify]
   T --> APP[Container Next.js]
-  APP --> PG[(PostgreSQL 16<br/>rede interna)]
+  APP --> PG[(PostgreSQL 18<br/>rede interna)]
   CRON[Job de backup diário] --> PG
   CRON --> R2[(R2 privado<br/>backups 30 dias)]
   GH[GitHub main] -->|webhook de deploy| COOL[Coolify]
@@ -27,7 +27,7 @@ flowchart LR
 2. Criar usuário com sudo, chave SSH, desativar senha e root (SEG-02).
 3. Firewall do painel: 22 (restrito), 80, 443 (SEG-03). `unattended-upgrades` e Fail2ban (SEG-01, SEG-04).
 4. Instalar Coolify; restringir o painel (SEG-05).
-5. Criar PostgreSQL 16 no Coolify sem porta pública (SEG-06).
+5. Criar PostgreSQL 18 no Coolify sem porta pública (SEG-06).
 6. Criar a app a partir do repositório GitHub (build com Dockerfile/Nixpacks, Node LTS), variáveis de ambiente, domínio.
 7. Cloudflare: DNS com proxy, SSL Full (strict), HSTS, WAF e rate limiting (SEG-09..11); aceitar só IPs da Cloudflare (SEG-08).
 8. Backup diário para o R2 + snapshot semanal (SEG-29, SEG-31). Testar restauração (SEG-30).

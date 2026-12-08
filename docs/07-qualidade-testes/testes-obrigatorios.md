@@ -6,7 +6,7 @@
 | Camada | Ferramenta | Onde |
 |---|---|---|
 | Unitário (regras, dinheiro, estados) | Vitest | `tests/unit/` ou junto ao módulo (`*.test.ts`) |
-| Integração (banco, Server Actions, Route Handlers) | Vitest + PostgreSQL 16 real + MSW | `tests/integration/` |
+| Integração (banco, Server Actions, Route Handlers) | Vitest + PostgreSQL 18 real + MSW | `tests/integration/` |
 | Componentes | Vitest + Testing Library | junto ao componente |
 | E2E, responsividade e navegadores | Playwright (390, 820, 1280 px; Chromium, WebKit, Firefox) | `tests/e2e/` |
 | Acessibilidade | axe no Playwright | `tests/e2e/` |

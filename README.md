@@ -8,7 +8,7 @@ Planejamento e design concluídos em 08/12/2026. Desenvolvimento do MVP em andam
 
 ## Stack
 
-Next.js (App Router, TypeScript) · PostgreSQL 16 + Drizzle · Better Auth (2FA no admin) · Tailwind CSS + shadcn/ui · Mercado Pago (Pix e cartão) · Melhor Envio · Resend · Telegram · Cloudflare (DNS, WAF, R2) · VPS Hostinger + Coolify.
+Next.js (App Router, TypeScript) · PostgreSQL 18 + Drizzle · Better Auth (2FA no admin) · Tailwind CSS + shadcn/ui · Mercado Pago (Pix e cartão) · Melhor Envio · Resend · Telegram · Cloudflare (DNS, WAF, R2) · VPS Hostinger + Coolify.
 
 Detalhes e versões: [`docs/02-arquitetura/stack.md`](docs/02-arquitetura/stack.md).
 

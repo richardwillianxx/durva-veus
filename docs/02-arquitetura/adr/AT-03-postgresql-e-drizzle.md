@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | Aceita |
+| Status | Aceita — a versão do PostgreSQL (16) foi substituída pela [AT-10](AT-10-versoes-da-stack-e-dependencias.md) (18) |
 | Data | 2026-12-08 |
 | Decisores | Richard (dev) e a dona da Durva Véus |
 | Substitui | — |

@@ -1,0 +1,7 @@
+.agents
+.claude
+docs
+drizzle
+pnpm-lock.yaml
+.next
+coverage

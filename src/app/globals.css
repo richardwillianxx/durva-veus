@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Tokens da identidade Minimalista (docs/10-design/design-system.md) */
+@theme {
+  --color-background: #fafaf8;
+  --color-foreground: #2e2e2e;
+  --color-muted-foreground: #555555;
+  --color-accent: #6e7f6a;
+  --color-accent-strong: #4f5f4b;
+  --color-border: #e6e6e1;
+  --color-surface: #ffffff;
+  --color-danger: #8a4b2a;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 2px;
+  }
+}

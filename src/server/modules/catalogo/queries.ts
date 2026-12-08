@@ -25,10 +25,36 @@ export type ProductCard = {
 const activeVariant = and(eq(productVariants.productId, products.id), eq(productVariants.isActive, true));
 
 /** Véus publicados (RN-01-001) com menor preço e disponibilidade calculados no banco (RN-01-003). */
+export type CatalogFilters = {
+  colors?: string[];
+  sizes?: string[];
+  minPriceCents?: number;
+  maxPriceCents?: number;
+};
+
 export async function listProducts(
-  opts: { categorySlug?: string; q?: string; sort?: SortOption; limit?: number } = {},
+  opts: {
+    categorySlug?: string;
+    q?: string;
+    sort?: SortOption;
+    limit?: number;
+    offset?: number;
+  } & CatalogFilters = {},
 ) {
   const filters = [eq(products.isPublished, true)];
+  // Filtros por variação: o véu aparece se alguma variação ativa combina (cor, tamanho, faixa de preço).
+  const variantFilters = [eq(productVariants.isActive, true)];
+  if (opts.colors?.length) variantFilters.push(inArray(productVariants.color, opts.colors));
+  if (opts.sizes?.length) variantFilters.push(inArray(productVariants.size, opts.sizes));
+  if (opts.minPriceCents !== undefined)
+    variantFilters.push(sql`${productVariants.priceCents} >= ${opts.minPriceCents}`);
+  if (opts.maxPriceCents !== undefined)
+    variantFilters.push(sql`${productVariants.priceCents} <= ${opts.maxPriceCents}`);
+  if (variantFilters.length > 1) {
+    filters.push(
+      sql`exists (select 1 from ${productVariants} where ${productVariants.productId} = ${products.id} and ${and(...variantFilters)})`,
+    );
+  }
   if (opts.categorySlug) filters.push(eq(categories.slug, opts.categorySlug));
   const term = opts.q?.trim().slice(0, 80);
   if (term) {
@@ -61,7 +87,8 @@ export async function listProducts(
     .where(and(...filters))
     .groupBy(products.id, categories.name)
     .orderBy(...order)
-    .limit(opts.limit ?? 60);
+    .limit(opts.limit ?? 60)
+    .offset(opts.offset ?? 0);
 
   const covers = await coverImages(rows.map((r) => r.id));
   return rows.map<ProductCard>((r) => ({
@@ -166,4 +193,21 @@ export async function listPublishedSlugs() {
     .select({ slug: products.slug, updatedAt: products.updatedAt })
     .from(products)
     .where(eq(products.isPublished, true));
+}
+
+/** Opções de filtro: cores e tamanhos que existem em véus publicados (da coleção, se informada). */
+export async function catalogFacets(categorySlug?: string) {
+  const where = [eq(products.isPublished, true), eq(productVariants.isActive, true)];
+  if (categorySlug) where.push(eq(categories.slug, categorySlug));
+  const rows = await db
+    .selectDistinct({ color: productVariants.color, size: productVariants.size })
+    .from(productVariants)
+    .innerJoin(products, eq(products.id, productVariants.productId))
+    .innerJoin(categories, eq(categories.id, products.categoryId))
+    .where(and(...where));
+  const collator = new Intl.Collator("pt-BR");
+  return {
+    colors: [...new Set(rows.map((r) => r.color))].sort(collator.compare),
+    sizes: [...new Set(rows.map((r) => r.size))].sort(collator.compare),
+  };
 }

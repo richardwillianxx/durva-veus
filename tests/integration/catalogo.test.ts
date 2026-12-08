@@ -70,3 +70,24 @@ describe("RN-01-001 feed do Merchant Center", () => {
     expect(feed).toContain("<g:availability>in_stock</g:availability>");
   });
 });
+
+describe("MOD-01 filtros do catálogo", () => {
+  beforeEach(resetDb);
+
+  it("deve filtrar por cor, tamanho e faixa de preço e listar as opções", async () => {
+    const { catalogFacets } = await import("@/server/modules/catalogo/queries");
+    const a = await seedVariant({ priceCents: 10000 }); // Branco · Médio
+    const b = await seedVariant({ priceCents: 30000 });
+    await db
+      .update(productVariants)
+      .set({ color: "Preto", size: "Grande" })
+      .where(eq(productVariants.id, b.variant.id));
+    expect((await listProducts({ colors: ["Preto"] })).map((p) => p.id)).toEqual([b.product.id]);
+    expect((await listProducts({ sizes: ["Médio"] })).map((p) => p.id)).toEqual([a.product.id]);
+    expect((await listProducts({ maxPriceCents: 15000 })).map((p) => p.id)).toEqual([a.product.id]);
+    expect((await listProducts({ minPriceCents: 20000 })).map((p) => p.id)).toEqual([b.product.id]);
+    expect(await listProducts({ colors: ["Preto"], sizes: ["Médio"] })).toHaveLength(0);
+    expect(await catalogFacets()).toEqual({ colors: ["Branco", "Preto"], sizes: ["Grande", "Médio"] });
+    expect(await listProducts({ limit: 1, offset: 1 })).toHaveLength(1);
+  });
+});

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Search } from "lucide-react";
-import { CatalogView, parseSort } from "@/components/loja/catalog-view";
+import { CatalogView } from "@/components/loja/catalog-view";
+import { parseCatalogParams } from "@/components/loja/catalog-params";
 import { listCategories, listProducts } from "@/server/modules/catalogo/queries";
 
 export const dynamic = "force-dynamic";
@@ -13,11 +14,12 @@ export const metadata: Metadata = {
 export default async function BuscaPage({ searchParams }: PageProps<"/busca">) {
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 80) : "";
-  const sort = parseSort(sp.ordem);
-  const [products, categories] = await Promise.all([
-    q ? listProducts({ q, sort }) : Promise.resolve([]),
+  const { sort, filters, shown } = parseCatalogParams(sp);
+  const [rows, categories] = await Promise.all([
+    q ? listProducts({ q, sort, ...filters, limit: shown + 1 }) : Promise.resolve([]),
     listCategories(),
   ]);
+  const products = rows.slice(0, shown);
   return (
     <>
       <form action="/busca" role="search" className="mx-auto max-w-7xl px-4 pt-8 lg:px-12">
@@ -40,6 +42,9 @@ export default async function BuscaPage({ searchParams }: PageProps<"/busca">) {
         sort={sort}
         basePath="/busca"
         hiddenQuery={q}
+        filters={filters}
+        hasMore={rows.length > shown}
+        searchParams={sp}
       />
     </>
   );

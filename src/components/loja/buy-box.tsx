@@ -6,6 +6,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { useCart } from "@/lib/cart-store";
 import { formatBRL, splitInstallments } from "@/lib/money";
 import { cn } from "@/lib/utils";
+import { ShippingEstimator } from "./shipping-estimator";
 
 export type BuyVariant = { id: string; color: string; size: string; priceCents: number; stock: number };
 
@@ -64,7 +65,12 @@ export function BuyBox({
       </fieldset>
 
       <fieldset>
-        <legend className="mb-2 text-xs tracking-[0.2em] uppercase">Tamanho: {selected.size}</legend>
+        <legend className="mb-2 flex w-full justify-between text-xs tracking-[0.2em] uppercase">
+          <span>Tamanho: {selected.size}</span>
+          <Link href="/como-usar#medidas" className="tracking-normal normal-case underline">
+            Guia de medidas
+          </Link>
+        </legend>
         <div className="flex flex-wrap gap-2">
           {sizes.map((v) => (
             <Option
@@ -101,6 +107,12 @@ export function BuyBox({
         >
           Adicionar ao carrinho
         </Button>
+      )}
+      {!soldOut && (
+        <div className="border-border border-t pt-4">
+          <p className="mb-2 text-xs tracking-[0.2em] uppercase">Calcular frete</p>
+          <ShippingEstimator lines={[{ variantId: selected.id, quantity: 1 }]} />
+        </div>
       )}
       <p role="status" className="min-h-5 text-sm">
         {added && (

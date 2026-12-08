@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CatalogView, parseSort } from "@/components/loja/catalog-view";
-import { getCategory, listCategories, listProducts } from "@/server/modules/catalogo/queries";
+import { CatalogView } from "@/components/loja/catalog-view";
+import { parseCatalogParams } from "@/components/loja/catalog-params";
+import { catalogFacets, getCategory, listCategories, listProducts } from "@/server/modules/catalogo/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -19,19 +20,27 @@ export async function generateMetadata({ params }: PageProps<"/colecoes/[slug]">
 
 export default async function ColecaoPage({ params, searchParams }: PageProps<"/colecoes/[slug]">) {
   const { slug } = await params;
-  const sort = parseSort((await searchParams).ordem);
+  const sp = await searchParams;
+  const { sort, filters, shown } = parseCatalogParams(sp);
   const [category, categories] = await Promise.all([getCategory(slug), listCategories()]);
   if (!category) notFound();
-  const products = await listProducts({ categorySlug: slug, sort });
+  const [rows, facets] = await Promise.all([
+    listProducts({ categorySlug: slug, sort, ...filters, limit: shown + 1 }),
+    catalogFacets(slug),
+  ]);
   return (
     <CatalogView
       title={category.name}
       intro={category.description ?? undefined}
-      products={products}
+      products={rows.slice(0, shown)}
+      hasMore={rows.length > shown}
       categories={categories}
       activeCategory={slug}
       sort={sort}
       basePath={`/colecoes/${slug}`}
+      facets={facets}
+      filters={filters}
+      searchParams={sp}
     />
   );
 }

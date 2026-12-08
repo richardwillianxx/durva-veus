@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { CatalogView, parseSort } from "@/components/loja/catalog-view";
-import { listCategories, listProducts } from "@/server/modules/catalogo/queries";
+import { CatalogView } from "@/components/loja/catalog-view";
+import { parseCatalogParams } from "@/components/loja/catalog-params";
+import { catalogFacets, listCategories, listProducts } from "@/server/modules/catalogo/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -12,15 +13,24 @@ export const metadata: Metadata = {
 };
 
 export default async function VeusPage({ searchParams }: PageProps<"/veus">) {
-  const sort = parseSort((await searchParams).ordem);
-  const [products, categories] = await Promise.all([listProducts({ sort }), listCategories()]);
+  const sp = await searchParams;
+  const { sort, filters, shown } = parseCatalogParams(sp);
+  const [rows, categories, facets] = await Promise.all([
+    listProducts({ sort, ...filters, limit: shown + 1 }),
+    listCategories(),
+    catalogFacets(),
+  ]);
   return (
     <CatalogView
       title="Todos os véus"
-      products={products}
+      products={rows.slice(0, shown)}
+      hasMore={rows.length > shown}
       categories={categories}
       sort={sort}
       basePath="/veus"
+      facets={facets}
+      filters={filters}
+      searchParams={sp}
     />
   );
 }

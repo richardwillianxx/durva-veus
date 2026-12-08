@@ -6,7 +6,8 @@ import { formatBRL } from "@/lib/money";
 import { getSession } from "@/server/auth/guards";
 import { getOrderForViewer, orderCookieName } from "@/server/modules/pedidos/access";
 import { ORDER_STATUS_LABEL } from "@/server/modules/pedidos/states";
-import { CopyButton, StatusPoller } from "./client";
+import { canRequestReturn, returnDeadline } from "@/server/modules/pedidos/returns";
+import { CopyButton, ReturnRequest, StatusPoller } from "./client";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Seu pedido", robots: { index: false, follow: false } };
@@ -104,6 +105,20 @@ export default async function PedidoPage({ params, searchParams }: PageProps<"/p
         <p className="mt-6 text-sm">
           Código de rastreio: <strong>{shipment.trackingCode}</strong>
         </p>
+      )}
+
+      {order.status === "return_requested" && (
+        <p className="border-border bg-surface mt-6 border p-4 text-sm">
+          Recebemos sua desistência. Vamos combinar a devolução por e-mail; o reembolso é feito assim que o
+          véu chegar.
+        </p>
+      )}
+      {canRequestReturn(order) && order.deliveredAt && (
+        <ReturnRequest
+          orderId={order.id}
+          token={tokenFromLink}
+          deadline={dateTime.format(returnDeadline(order.deliveredAt))}
+        />
       )}
 
       <section className="mt-10">

@@ -5,9 +5,8 @@ import * as schema from "./schema";
 const globalForDb = globalThis as unknown as { pool?: Pool };
 
 function createPool(): Pool {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL não definida.");
-  return new Pool({ connectionString: url, max: 10, idleTimeoutMillis: 30_000 });
+  // A conexão só abre na primeira consulta; sem DATABASE_URL, a consulta falha com erro claro do driver.
+  return new Pool({ connectionString: process.env.DATABASE_URL, max: 10, idleTimeoutMillis: 30_000 });
 }
 
 // Reaproveita o pool entre recarregamentos no `next dev`.

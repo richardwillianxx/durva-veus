@@ -266,3 +266,26 @@ describe("RN-08-003 avisos do pedido", () => {
     await expect(onOrderPaid(uuidv7())).resolves.toBeUndefined();
   });
 });
+
+describe("runbook: webhook perdido", () => {
+  it("deve aplicar a aprovação ao reconsultar e não repetir efeito", async () => {
+    const { resyncPayment } = await import("@/server/modules/admin/orders");
+    const w = await order({ pay: false });
+    const mp = {
+      id: w.mpId,
+      status: "approved",
+      transaction_amount: centsToAmount(w.order.totalCents),
+      external_reference: w.order.id,
+    };
+    const onPaid = vi.fn(async () => {});
+    expect(await resyncPayment(ADMIN, w.order.id, { getPayment: async () => mp, onPaid })).toMatchObject({
+      ok: true,
+      message: "Situação atualizada.",
+    });
+    expect(
+      (await resyncPayment(ADMIN, w.order.id, { getPayment: async () => mp, onPaid })).message,
+    ).toContain("Sem mudança");
+    expect(onPaid).toHaveBeenCalledTimes(1);
+    expect((await db.select().from(orders).where(eq(orders.id, w.order.id)))[0]!.status).toBe("paid");
+  });
+});

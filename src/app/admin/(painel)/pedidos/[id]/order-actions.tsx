@@ -5,7 +5,13 @@ import { Card } from "@/components/admin/ui";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import type { OrderStatus } from "@/server/db/schema";
-import { advanceOrderAction, cancelOrderAction, clearReviewAction, createLabelAction } from "../../actions";
+import {
+  advanceOrderAction,
+  cancelOrderAction,
+  clearReviewAction,
+  createLabelAction,
+  resyncPaymentAction,
+} from "../../actions";
 
 export function OrderActions({
   orderId,
@@ -81,6 +87,11 @@ export function OrderActions({
       )}
       {status === "return_requested" && (
         <p className="text-sm">A cliente desistiu. Quando o véu voltar, use “Reembolsar” abaixo.</p>
+      )}
+      {(status === "awaiting_payment" || status === "canceled" || status === "return_requested") && (
+        <Button variant="outline" disabled={pending} onClick={() => run(() => resyncPaymentAction(orderId))}>
+          Reconsultar pagamento
+        </Button>
       )}
       {needsReview && (
         <Button variant="outline" disabled={pending} onClick={() => run(() => clearReviewAction(orderId))}>

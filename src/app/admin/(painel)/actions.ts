@@ -9,7 +9,7 @@ import { db } from "@/server/db";
 import { dataRequests } from "@/server/db/schema";
 import { deleteImage } from "@/server/integrations/r2";
 import { audit } from "@/server/modules/admin/audit";
-import { advanceOrder, cancelAndRefund, clearReview } from "@/server/modules/admin/orders";
+import { advanceOrder, cancelAndRefund, clearReview, resyncPayment } from "@/server/modules/admin/orders";
 import {
   addImage,
   adjustStock,
@@ -157,4 +157,12 @@ export async function closeDataRequestAction(requestId: string, status: "done" |
   });
   revalidatePath("/admin/clientes");
   return { ok: true as const };
+}
+
+export async function resyncPaymentAction(orderId: string) {
+  const { userId } = await requireAdmin();
+  if (!uuid.safeParse(orderId).success) return fail("Pedido inválido.");
+  const r = await resyncPayment(userId, orderId);
+  revalidatePath(`/admin/pedidos/${orderId}`);
+  return r;
 }

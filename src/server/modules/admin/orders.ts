@@ -184,3 +184,37 @@ export async function clearReview(adminId: string, orderId: string) {
     await audit(tx, { actorId: adminId, action: "order.review_cleared", entity: "order", entityId: orderId });
   });
 }
+
+/** Reconsulta o pagamento na API do Mercado Pago (webhook perdido ou atrasado). Idempotente. */
+export async function resyncPayment(
+  adminId: string,
+  orderId: string,
+  deps: Deps & { onPaid?: (orderId: string) => Promise<void> } = {},
+): Promise<AdminResult> {
+  const [payment] = await db.select().from(payments).where(eq(payments.orderId, orderId));
+  if (!payment?.providerPaymentId)
+    return { ok: false, message: "Este pedido não tem pagamento no Mercado Pago." };
+  try {
+    const mp = await (deps.getPayment ?? getPayment)(payment.providerPaymentId);
+    const r = await applyPaymentUpdate(mp);
+    await audit(db, {
+      actorId: adminId,
+      action: "payment.resync",
+      entity: "payment",
+      entityId: payment.id,
+      after: { mpStatus: mp.status },
+    });
+    if (r.kind === "updated" && r.paid) {
+      const { onOrderPaid } = await import("@/server/modules/notificacoes/pedidos");
+      await (deps.onPaid ?? onOrderPaid)(orderId).catch(() => {});
+    }
+    return {
+      ok: true,
+      message: r.kind === "updated" ? "Situação atualizada." : `Sem mudança (Mercado Pago: ${mp.status}).`,
+    };
+  } catch (err) {
+    if (err instanceof MercadoPagoError)
+      return { ok: false, message: "O Mercado Pago não respondeu. Tente de novo." };
+    throw err;
+  }
+}

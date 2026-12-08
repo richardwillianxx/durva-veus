@@ -15,6 +15,20 @@
       "when": 1796754763195,
       "tag": "0001_audit_logs_append_only",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796755016695,
+      "tag": "0002_guest_access_expiry",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796755017121,
+      "tag": "0003_search_unaccent",
+      "breakpoints": true
     }
   ]
 }

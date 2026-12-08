@@ -111,6 +111,7 @@ export const orders = pgTable(
     needsReview: boolean().notNull().default(false),
     idempotencyKey: text().notNull().unique(),
     guestAccessTokenHash: text(),
+    guestAccessExpiresAt: timestamp({ withTimezone: true }),
     paidAt: timestamp({ withTimezone: true }),
     deliveredAt: timestamp({ withTimezone: true }),
     canceledAt: timestamp({ withTimezone: true }),

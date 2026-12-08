@@ -16,7 +16,10 @@ export function Header() {
   return (
     <>
       <div className="bg-foreground text-background flex h-9 items-center justify-center px-4 text-center text-xs tracking-wide">
-        Retirada em mãos grátis · Parcele no cartão · Entregamos em todo o Brasil
+        <span className="sm:hidden">Entregamos em todo o Brasil · Retirada grátis</span>
+        <span className="hidden sm:inline">
+          Retirada em mãos grátis · Parcele no cartão · Entregamos em todo o Brasil
+        </span>
       </div>
       <header className="border-border border-b">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 lg:h-20 lg:px-12">

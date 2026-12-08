@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { v7 as uuidv7 } from "uuid";
 import { db } from "@/server/db";
-import { categories, products, productVariants } from "@/server/db/schema";
+import { categories, products, productVariants, users } from "@/server/db/schema";
 
 /** Limpa todas as tabelas. Desliga triggers só na sessão do teste (tabelas só de inclusão). */
 export async function resetDb() {
@@ -46,4 +46,18 @@ export async function seedVariant(opts: { priceCents?: number; stock?: number; p
     })
     .returning();
   return { category: cat!, product: product!, variant: variant! };
+}
+
+export async function seedAdmin() {
+  const [u] = await db
+    .insert(users)
+    .values({
+      name: "Dona Durva",
+      email: `dona-${uuidv7().slice(-6)}@durvaveus.com.br`,
+      role: "admin",
+      twoFactorEnabled: true,
+      emailVerified: true,
+    })
+    .returning();
+  return u!.id;
 }

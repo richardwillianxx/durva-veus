@@ -249,14 +249,12 @@ export async function addImage(
     .select({ max: sql<number>`coalesce(max(${productImages.sortOrder}), -1)` })
     .from(productImages)
     .where(eq(productImages.productId, productId));
-  await db
-    .insert(productImages)
-    .values({
-      productId,
-      url,
-      altText: altText.trim().slice(0, 200) || "Foto do véu",
-      sortOrder: Number(max) + 1,
-    });
+  await db.insert(productImages).values({
+    productId,
+    url,
+    altText: altText.trim().slice(0, 200) || "Foto do véu",
+    sortOrder: Number(max) + 1,
+  });
   await audit(db, { actorId: adminId, action: "image.add", entity: "product", entityId: productId });
   return { ok: true };
 }

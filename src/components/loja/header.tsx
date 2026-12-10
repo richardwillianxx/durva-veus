@@ -5,6 +5,7 @@ import { MobileMenu } from "./mobile-menu";
 import { CartCount } from "./cart-count";
 
 export const collections = [
+  { href: "/veus", label: "Véus" },
   { href: "/colecoes/missa", label: "Missa" },
   { href: "/colecoes/noivas", label: "Noivas" },
   { href: "/colecoes/primeira-comunhao", label: "Primeira comunhão" },

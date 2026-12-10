@@ -23,7 +23,10 @@ const cormorant = localFont({
 export default function LandingLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`${cormorant.variable} landing flex min-h-dvh flex-col bg-[#171512]`}>
-      <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3">
+      <a
+        href="#conteudo"
+        className="focus:bg-surface sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-3"
+      >
         Pular para o conteúdo
       </a>
       <LandingHeader />

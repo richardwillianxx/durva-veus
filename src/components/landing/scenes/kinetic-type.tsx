@@ -25,15 +25,31 @@ export function KineticType({ collections }: { collections: LandingCollection[] 
   usePinnedProgress(ref, onProgress);
 
   return (
-    <section ref={ref} aria-label="Coleções em destaque" className="kinetic relative bg-[#171512] text-[#F6F2EA]">
-      <div ref={stageRef} data-active="0" className="kinetic-stage sticky top-0 flex h-dvh flex-col justify-center overflow-hidden px-[5vw]">
+    <section
+      ref={ref}
+      aria-label="Coleções em destaque"
+      className="kinetic relative bg-[#171512] text-[#F6F2EA]"
+    >
+      <div
+        ref={stageRef}
+        data-active="0"
+        className="kinetic-stage sticky top-0 flex h-dvh flex-col justify-center overflow-hidden px-[5vw]"
+      >
         <p className="mb-8 text-[11px] tracking-[0.45em] text-[#C9D1C5] uppercase">Para cada momento</p>
         <ol className="flex flex-col">
           {collections.map((c, i) => (
             <li key={c.slug} className="kinetic-word" data-index={i}>
-              <Link href={`/colecoes/${c.slug}`} data-cursor="Ver" className="group flex items-baseline justify-between gap-6 no-underline">
-                <span className="landing-serif kinetic-label text-[clamp(52px,11vw,176px)] leading-[0.98] font-light">{c.name}</span>
-                <span className="kinetic-line hidden max-w-[22ch] text-right text-sm leading-relaxed text-[#D8D2C6] md:block">{c.line}</span>
+              <Link
+                href={`/colecoes/${c.slug}`}
+                data-cursor="Ver"
+                className="group flex items-baseline justify-between gap-6 no-underline"
+              >
+                <span className="landing-serif kinetic-label text-[clamp(52px,11vw,176px)] leading-[0.98] font-light">
+                  {c.name}
+                </span>
+                <span className="kinetic-line hidden max-w-[22ch] text-right text-sm leading-relaxed text-[#D8D2C6] md:block">
+                  {c.line}
+                </span>
               </Link>
             </li>
           ))}

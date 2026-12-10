@@ -6,7 +6,10 @@ import type { VeilPose } from "@/lib/landing/sequence";
 import { StaticVeil } from "../static-veil";
 import type { VeilController } from "./veil-gl";
 
-export type VeilStageHandle = { setPose(p: VeilPose): void; setPointer(x: number, y: number, s: number): void };
+export type VeilStageHandle = {
+  setPose(p: VeilPose): void;
+  setPointer(x: number, y: number, s: number): void;
+};
 
 /**
  * Palco do véu: mostra o SVG estático e, nos modos com movimento, carrega o WebGL depois do
@@ -32,7 +35,11 @@ export function VeilStage({
     let controller: VeilController | null = null;
     const resize = () => {
       const r = canvas.getBoundingClientRect();
-      controller?.resize(r.width, r.height, Math.min(window.devicePixelRatio || 1, mode === "full" ? 2 : 1.5));
+      controller?.resize(
+        r.width,
+        r.height,
+        Math.min(window.devicePixelRatio || 1, mode === "full" ? 2 : 1.5),
+      );
     };
     const onLost = (e: Event) => {
       e.preventDefault();
@@ -51,13 +58,17 @@ export function VeilStage({
         resize();
         controller.start();
         setLive(true);
-        onReady({ setPose: (p) => controller?.setPose(p), setPointer: (x, y, s) => controller?.setPointer(x, y, s) });
+        onReady({
+          setPose: (p) => controller?.setPose(p),
+          setPointer: (x, y, s) => controller?.setPointer(x, y, s),
+        });
       } catch {
         setLive(false);
         onReady(null);
       }
     };
-    const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number })
+      .requestIdleCallback;
     if (idle) idle(() => void boot());
     else setTimeout(() => void boot(), 1);
     window.addEventListener("resize", resize);
@@ -85,7 +96,7 @@ export function VeilStage({
   return (
     <div className="absolute inset-0">
       <div
-        className={`absolute inset-0 flex items-start justify-center pt-[13vh] md:items-center md:pt-0 transition-opacity duration-1000 ${live ? "opacity-0" : "opacity-100"}`}
+        className={`absolute inset-0 flex items-start justify-center pt-[13vh] transition-opacity duration-1000 md:items-center md:pt-0 ${live ? "opacity-0" : "opacity-100"}`}
       >
         <StaticVeil className="h-[44vh] w-auto max-w-[80vw] md:h-[62vh]" />
       </div>

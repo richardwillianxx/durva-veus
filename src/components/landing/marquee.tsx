@@ -10,7 +10,9 @@ export function Marquee({ words }: { words: string[] }) {
   return (
     <div className="relative border-y border-[#E3DCCF] bg-[#F6F2EA] py-6 text-[#3A362F]">
       <div className="overflow-hidden" aria-hidden="true">
-        <div className={`marquee-track landing-serif flex w-max gap-14 text-[clamp(26px,3vw,40px)] italic ${paused ? "is-paused" : ""}`}>
+        <div
+          className={`marquee-track landing-serif flex w-max gap-14 text-[clamp(26px,3vw,40px)] italic ${paused ? "is-paused" : ""}`}
+        >
           {row.map((w, i) => (
             <span key={i} className="flex items-center gap-14">
               {w}

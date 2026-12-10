@@ -5,7 +5,10 @@ export function LandingHeader() {
   return (
     <header className="landing-header fixed inset-x-0 top-0 z-40 text-[#F6F2EA]">
       <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-[4vw]">
-        <nav aria-label="Principal" className="hidden flex-1 gap-8 text-xs tracking-[0.3em] uppercase md:flex">
+        <nav
+          aria-label="Principal"
+          className="hidden flex-1 gap-8 text-xs tracking-[0.3em] uppercase md:flex"
+        >
           <Link href="/veus" className="no-underline hover:underline">
             Véus
           </Link>

@@ -34,7 +34,9 @@ export function EnterStore({ href = "/veus", children }: { href?: string; childr
       >
         {children}
       </a>
-      {opening && <div aria-hidden="true" data-testid="enter-overlay" className="enter-overlay fixed inset-0 z-[60]" />}
+      {opening && (
+        <div aria-hidden="true" data-testid="enter-overlay" className="enter-overlay fixed inset-0 z-[60]" />
+      )}
     </>
   );
 }

@@ -203,21 +203,56 @@ function compile(gl: WebGLRenderingContext, type: number, src: string): WebGLSha
 function perspective(fovY: number, aspect: number, near: number, far: number): Float32Array {
   const f = 1 / Math.tan(fovY / 2);
   const nf = 1 / (near - far);
-  return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+  return new Float32Array([
+    f / aspect,
+    0,
+    0,
+    0,
+    0,
+    f,
+    0,
+    0,
+    0,
+    0,
+    (far + near) * nf,
+    -1,
+    0,
+    0,
+    2 * far * near * nf,
+    0,
+  ]);
 }
 
 /** Matriz de modelo-vista: R = Rx(tilt)·Ry(turn), escala e translação (offsetY > 0 sobe o véu). Coluna-maior. */
-export function viewMatrix(scale: number, turn: number, tiltX: number, offsetY: number, distance: number): Float32Array {
+export function viewMatrix(
+  scale: number,
+  turn: number,
+  tiltX: number,
+  offsetY: number,
+  distance: number,
+): Float32Array {
   const cy = Math.cos(turn);
   const sy = Math.sin(turn);
   const cx = Math.cos(tiltX);
   const sx = Math.sin(tiltX);
   // R = Rx(tilt) * Ry(turn), depois escala e translação
   const m = [
-    cy * scale, sx * sy * scale, -cx * sy * scale, 0,
-    0, cx * scale, sx * scale, 0,
-    sy * scale, -sx * cy * scale, cx * cy * scale, 0,
-    0, offsetY * scale, -distance, 1,
+    cy * scale,
+    sx * sy * scale,
+    -cx * sy * scale,
+    0,
+    0,
+    cx * scale,
+    sx * scale,
+    0,
+    sy * scale,
+    -sx * cy * scale,
+    cx * cy * scale,
+    0,
+    0,
+    offsetY * scale,
+    -distance,
+    1,
   ];
   return new Float32Array(m);
 }
@@ -307,12 +342,21 @@ export function createVeil(canvas: HTMLCanvasElement, quality: VeilQuality): Vei
     const offsetY = pose.offsetY + lift;
     const sway = Math.sin(time * 0.4) * 0.12 + pointer.x * 0.25 * pointer.s;
     gl.uniformMatrix4fv(uProj, false, perspective(0.62, aspect, 0.1, 20));
-    gl.uniformMatrix4fv(uView, false, viewMatrix(pose.scale * fit, pose.turn + sway, -0.08 + pointer.y * 0.12 * pointer.s, offsetY, 3.4));
+    gl.uniformMatrix4fv(
+      uView,
+      false,
+      viewMatrix(pose.scale * fit, pose.turn + sway, -0.08 + pointer.y * 0.12 * pointer.s, offsetY, 3.4),
+    );
     gl.uniform1f(uTime, time);
     gl.uniform1f(uWind, pose.wind);
     // cursor em coordenadas do véu (aproximação suficiente para o empurrão)
     const s = pose.scale * fit;
-    gl.uniform3f(uPointer, (pointer.x * HALF_VIEW * aspect) / s, (pointer.y * HALF_VIEW) / s - offsetY, pointer.s);
+    gl.uniform3f(
+      uPointer,
+      (pointer.x * HALF_VIEW * aspect) / s,
+      (pointer.y * HALF_VIEW) / s - offsetY,
+      pointer.s,
+    );
     gl.uniform1f(uOpacity, pose.opacity);
     gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
     if (running) raf = requestAnimationFrame(frame);

@@ -57,7 +57,11 @@ export default async function LandingPage() {
         <div className="mx-auto grid max-w-[1320px] gap-12 md:grid-cols-3">
           {[
             ["01", "Escolha o seu véu", "Cor, tamanho e guia de medidas para acertar de primeira."],
-            ["02", "Receba ou retire", "Entrega para todo o Brasil com rastreio, ou retirada em mãos grátis."],
+            [
+              "02",
+              "Receba ou retire",
+              "Entrega para todo o Brasil com rastreio, ou retirada em mãos grátis.",
+            ],
             ["03", "Presenteie", "Embalagem de presente com cartão escrito do seu jeito."],
           ].map(([n, t, d]) => (
             <div key={n} className="reveal flex flex-col gap-4 border-t border-[#CFC5B3] pt-6">
@@ -69,8 +73,15 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      <section aria-labelledby="cta-titulo" className="relative overflow-hidden bg-[#171512] px-[5vw] py-40 text-center text-[#F6F2EA]">
-        <svg aria-hidden="true" viewBox="0 0 120 44" className="absolute top-10 left-1/2 w-[min(900px,90vw)] -translate-x-1/2 opacity-20">
+      <section
+        aria-labelledby="cta-titulo"
+        className="relative overflow-hidden bg-[#171512] px-[5vw] py-40 text-center text-[#F6F2EA]"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 120 44"
+          className="absolute top-10 left-1/2 w-[min(900px,90vw)] -translate-x-1/2 opacity-20"
+        >
           <path d="M10 40 C20 8 100 8 110 40" fill="none" stroke="#C9D1C5" strokeWidth="0.4" />
           <path d="M30 40 C38 20 82 20 90 40" fill="none" stroke="#F6F2EA" strokeWidth="0.3" />
         </svg>

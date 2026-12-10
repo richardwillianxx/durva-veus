@@ -33,7 +33,9 @@ test.describe("LOJ-01 landing", () => {
     await expect(page.getByRole("contentinfo")).toContainText("Durva Véus");
   });
 
-  test("deve mostrar todo o texto, sem seções presas, quando a pessoa prefere menos movimento", async ({ page }) => {
+  test("deve mostrar todo o texto, sem seções presas, quando a pessoa prefere menos movimento", async ({
+    page,
+  }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await dismissCookies(page);
@@ -51,7 +53,9 @@ test.describe("LOJ-01 landing", () => {
       await page.emulateMedia({ reducedMotion: motion });
       await page.goto("/");
       if (motion === "no-preference") await dismissCookies(page); // a recusa fica gravada no cookie
-      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
       const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
       expect(serious.map((v) => `${motion} ${v.id}: ${v.nodes.length}`)).toEqual([]);
     }

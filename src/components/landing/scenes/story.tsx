@@ -54,7 +54,11 @@ export function Story() {
   useEffect(() => {
     if (mode === "full") {
       const onMove = (e: PointerEvent) => {
-        veilRef.current?.setPointer((e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2, 1);
+        veilRef.current?.setPointer(
+          (e.clientX / window.innerWidth) * 2 - 1,
+          1 - (e.clientY / window.innerHeight) * 2,
+          1,
+        );
       };
       const onLeave = () => veilRef.current?.setPointer(0, 0, 0);
       window.addEventListener("pointermove", onMove, { passive: true });
@@ -66,7 +70,8 @@ export function Story() {
     }
     if (mode === "mobile" && typeof window.DeviceOrientationEvent !== "undefined") {
       const needsPermission =
-        typeof (window.DeviceOrientationEvent as unknown as { requestPermission?: unknown }).requestPermission === "function";
+        typeof (window.DeviceOrientationEvent as unknown as { requestPermission?: unknown })
+          .requestPermission === "function";
       if (needsPermission) return;
       const onTilt = (e: DeviceOrientationEvent) => {
         const x = Math.max(-1, Math.min(1, (e.gamma ?? 0) / 30));
@@ -83,10 +88,15 @@ export function Story() {
       <div ref={stageRef} data-step="0" className="story-stage sticky top-0 h-dvh overflow-hidden">
         <div aria-hidden="true" className="story-glow absolute inset-0" />
         <VeilStage mode={mode} onReady={onReady} active={active} />
-        <div aria-hidden="true" className="story-scrim pointer-events-none absolute inset-x-0 bottom-0 h-[55%]" />
+        <div
+          aria-hidden="true"
+          className="story-scrim pointer-events-none absolute inset-x-0 bottom-0 h-[55%]"
+        />
 
         <div className="story-step story-step-0 absolute inset-x-0 bottom-[9vh] z-10 flex flex-col items-center gap-6 px-6 text-center">
-          <p className="text-[11px] tracking-[0.45em] text-[#C9D1C5] uppercase">Véus para missa · noiva · primeira comunhão</p>
+          <p className="text-[11px] tracking-[0.45em] text-[#C9D1C5] uppercase">
+            Véus para missa · noiva · primeira comunhão
+          </p>
           <h1 className="landing-serif hero-title max-w-[14ch] text-[clamp(44px,8vw,112px)] leading-[0.95] font-light">
             <span>Delicadeza</span> <span>para</span> <span>os</span> <span>momentos</span>{" "}
             <em className="text-[#C9D1C5]">
@@ -97,7 +107,10 @@ export function Story() {
             <Link href="/veus" data-cursor="Loja" className="landing-btn landing-btn-light">
               Entrar na loja
             </Link>
-            <a href="#colecoes" className="text-xs tracking-[0.3em] uppercase underline-offset-8 hover:underline">
+            <a
+              href="#colecoes"
+              className="text-xs tracking-[0.3em] uppercase underline-offset-8 hover:underline"
+            >
               Ver coleções
             </a>
           </div>

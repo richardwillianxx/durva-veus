@@ -57,7 +57,8 @@ Contexto: [`docs/00-contexto/visao-geral.md`](../docs/00-contexto/visao-geral.md
 ```
 src/
   app/
-    (loja)/            loja: home, véus, coleções, busca, véu, carrinho, checkout, pedido/[id], conta, entrar, institucionais, políticas
+    (landing)/         landing imersiva da página inicial (véu em WebGL, layout próprio)
+    (loja)/            loja: véus, coleções, busca, véu, carrinho, checkout, pedido/[id], conta, entrar, institucionais, políticas
     admin/             entrar, 2fa (ativação) e (painel)/ — resumo, pedidos, véus, avaliações, clientes, auditoria (exige 2FA)
     api/               auth, health, webhooks/mercado-pago, uploads/assinar, conta/exportar, merchant-feed, cron/expirar-pix
     sitemap.ts robots.ts
@@ -68,7 +69,7 @@ src/
     integrations/      mercado-pago, email (Resend), telegram, r2, turnstile
     auth/              Better Auth (index), regras puras (policy) e guardas (guards)
     lib/               limite de requisições, IP, hash/tokens
-  components/          ui/ (base), brand/ (logo), loja/, auth/, admin/
+  components/          ui/ (base), brand/ (logo), landing/, loja/, auth/, admin/
   content/             textos das políticas
   lib/                 dinheiro, validação, carrinho, cookies, cabeçalhos de segurança, Sentry
   instrumentation*.ts  Sentry e migrations ao subir

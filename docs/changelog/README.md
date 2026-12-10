@@ -138,3 +138,36 @@ Só documentação; links verificados.
 
 ### Pendências e riscos
 AT-12 precisa de aprovação (inclusive a licença da GSAP, que não é MIT). A landing final depende dos vídeos (PD-09).
+
+## CHG-20261210-02 — Landing imersiva com véu flutuando (sem bibliotecas novas)
+
+| Campo | Valor |
+|---|---|
+| Data | 2026-12-10 |
+| Tipo | `feat` |
+| Escopo | `src/app/(landing)/`, `src/components/landing/`, `src/lib/landing/`, `src/fonts/`, `src/components/loja/header.tsx`, `tests/e2e/landing.spec.ts`, docs |
+| IDs relacionados | LOJ-01, MOD-01, RN-09-001, TO-20, AT-12 (adiada), PD-09 |
+| Autor | Claude (pedido do Richard: "quero ver sem a gsap primeiro" e "sem a pessoa, só o véu") |
+| Skills utilizadas | `tdd`, `vitest`, `playwright-best-practices`, `tailwind-design-system` |
+| Branch / PR | `feat/landing-imersiva` |
+
+### O que mudou
+- A página inicial (`/`) virou a landing "O véu que se revela", com layout próprio (`(landing)`) e a home antiga removida (`(loja)/page.tsx`).
+- Véu de tule com borda de renda em **WebGL puro**: flutua, reage ao cursor (ou à inclinação no Android), gira e cai com a rolagem até a câmera chegar na renda. Carrega depois do primeiro desenho; se o WebGL falhar, fica o véu em SVG.
+- Cenas: título palavra por palavra, três textos presos à tela, coleções em letras gigantes, faixa com botão de pausa, arcos das coleções correndo de lado (carrossel no celular), "como funciona" e chamada final com o arco que cresce até abrir `/veus`. Cursor próprio só com mouse.
+- Menos movimento (`prefers-reduced-motion`): nada preso, nada se mexendo, todo o texto visível.
+- Rodapé com a identificação da vendedora, banner de cookies e analytics mantidos (GA4/Pixel só após aceite). Cabeçalho da loja ganhou "Véus".
+- Fonte Cormorant Garamond hospedada no projeto (OFL). **Nenhuma dependência nova**; AT-12 adiada.
+- Docs: especificação e plano atualizados, PD-09 só com fotos, LOJ-01, design system (tokens da landing), TO-20, CLAUDE.md §2.1.
+
+### Por quê
+O Richard quis ver a landing sem GSAP antes de decidir e trocou a pessoa por um véu flutuando.
+
+### Testes
+- `pnpm test`: 36 arquivos, 177 testes passando (novos: modos, poses do véu, faixa com pausa, transição para a loja com e sem movimento, véu estático acessível).
+- `playwright test landing.spec.ts acessibilidade.spec.ts` (celular, tablet, notebook): 54 passando, inclusive axe da landing com e sem movimento.
+- `pnpm lint`, `pnpm typecheck` e `pnpm build` sem erros.
+
+### Pendências e riscos
+- Fotos das coleções (PD-09); textos da landing a revisar com a dona.
+- O WebGL foi conferido em navegador sem placa de vídeo (SwiftShader); vale olhar num celular real.

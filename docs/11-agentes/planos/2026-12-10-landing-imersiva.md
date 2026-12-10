@@ -1,5 +1,7 @@
 # Landing page imersiva — plano de implementação
 
+> **Atualização 10/12/2026:** executado na versão sem bibliotecas e só com o véu (ver a [especificação](../specs/2026-12-10-landing-imersiva-design.md)). As tarefas de GSAP, Lenis, Three.js e sequência de quadros ficaram de fora; no lugar delas: `src/lib/landing/` (modos e poses do véu, com testes), `src/components/landing/veil/` (WebGL puro e palco com volta ao véu estático), cenas em `src/components/landing/scenes/`, `src/app/(landing)/` e `tests/e2e/landing.spec.ts`. Branch `feat/landing-imersiva`.
+
 > **Para agentes:** executar tarefa por tarefa, na ordem, marcando os `- [ ]`. Cada tarefa termina com testes verdes e um commit (Conventional Commits com os IDs).
 
 **Objetivo:** trocar a página inicial (`/`) pela landing "O véu que se revela", com 6 cenas animadas e versão estática completa.

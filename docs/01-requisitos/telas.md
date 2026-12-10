@@ -6,7 +6,7 @@
 
 | ID | Tela | Rota (alvo) | Módulo | Desenhada |
 |---|---|---|---|---|
-| LOJ-01 | Home | `/` | MOD-01 | celular, tablet, notebook |
+| LOJ-01 | Home: landing imersiva "O véu que se revela" (véu em WebGL, seções presas, coleções, "Entrar na loja" → `/veus`; versão estática com menos movimento) | `/` | MOD-01 | celular, tablet, notebook (canvas: página "Novo visual (editorial)") |
 | LOJ-02 | Catálogo e busca | `/veus`, `/colecoes/[slug]`, `/busca` | MOD-01 | celular, tablet, notebook |
 | LOJ-03 | Página do véu | `/veus/[slug]` | MOD-01, 04, 07 | celular, notebook |
 | LOJ-04 | Carrinho | `/carrinho` | MOD-02 | — (segue o padrão do checkout) |

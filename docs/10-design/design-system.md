@@ -31,6 +31,12 @@
 - Títulos: 300; rótulos de seção: 500, caixa alta, `letter-spacing` 0,25em, 13 px.
 - Corpo: 14–17 px, `line-height` 1,5–1,6.
 
+## Landing editorial (`/`)
+- **Cores:** fundo `#171512`, texto `#F6F2EA`, sálvia clara `#C9D1C5`, apoio `#D8D2C6`; seções claras `#F6F2EA` e `#ECE5D8`.
+- **Títulos:** Cormorant Garamond 300/400 (normal e itálico), hospedada no projeto (`src/fonts/`, licença OFL), via `next/font/local` só no layout da landing. Corpo e rótulos seguem com Jost.
+- **Botões:** pílula 52 px, caixa alta, `letter-spacing` 0,28em (claro sobre fundo escuro; contorno no cabeçalho).
+- **Movimento:** curva `cubic-bezier(0.2, 0.7, 0.2, 1)`; nada se mexe com `prefers-reduced-motion: reduce`, e a faixa em movimento tem botão de pausa.
+
 ## Componentes base (shadcn/ui adaptado)
 Botão primário (grafite), botão de contorno, chip de filtro, cartão de véu (foto 3:4, nome, preço, parcelamento, favoritar), seletor de cor (círculos 44 px), seletor de tamanho, campo com rótulo, caixa de frete, acordeão (descrição, medidas, cuidados), selo "Esgotado", cartão de avaliação, barra inferior do painel, barra lateral do painel, tabela de pedidos, badge de status.
 

@@ -1,6 +1,13 @@
 # Landing page imersiva "O véu que se revela" — especificação
 
-> **Status:** proposta — 10/12/2026. Depende da aprovação da [AT-12](../../02-arquitetura/adr/AT-12-bibliotecas-de-animacao-da-landing.md) e dos vídeos da [PD-09](../../00-contexto/pendencias.md).
+> **Status:** implementada em versão sem bibliotecas — 10/12/2026 (ver a atualização abaixo).
+> **Atualização 10/12/2026 (versão implementada):** a pedido do Richard, a primeira versão foi feita **sem bibliotecas novas** (sem GSAP, Lenis e Three.js) e **sem pessoa**: só um véu flutuando. Isso substitui as cenas 1–3 abaixo:
+> - **Cenas 1–3 juntas** (seção presa à tela, ~420vh): mantilha de tule com borda de renda desenhada em **WebGL puro** (uma malha, um shader). Flutua com vento, é empurrada pelo cursor (notebook) ou pela inclinação do aparelho (Android, sem pedir permissão no iOS), gira e cai com a rolagem e, no fim, a câmera chega bem perto da renda. Três textos trocam em 0, 34% e 67% da rolagem.
+> - Sem vídeo e sem sequência de quadros; a PD-09 fica só com as fotos das coleções. Cenas 4–6, faixa com pausa e modos (completo, celular, estático) seguem como descritos.
+> - A tipografia gigante usa contorno e preenchimento (não foto dentro das letras) e a transição para a loja é um círculo que cresce a partir do botão (sem View Transitions).
+> - As fotos de referência enviadas pelo Richard servem só como inspiração visual e **não** entram no site.
+> - Se ele quiser mais, a [AT-12](../../02-arquitetura/adr/AT-12-bibliotecas-de-animacao-da-landing.md) continua como alternativa.
+
 > **Referências do Richard:** site "ORYZO" (3D com rolagem e tipografia gigante) e "Ele segue o seu mouse" (personagem que acompanha o cursor e vídeo que anda com a rolagem).
 > **Direção visual aprovada:** "editorial de luxo" (canvas de design, página "Novo visual (editorial)"). A landing fica na página inicial (`/`).
 

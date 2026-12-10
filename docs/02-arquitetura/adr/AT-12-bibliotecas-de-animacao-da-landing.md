@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Status | Proposta (aguarda aprovação do Richard) |
+| Status | Adiada (10/12/2026): o Richard quis ver primeiro a versão sem bibliotecas, que foi implementada. Volta a valer só se ele pedir mais. |
 | Data | 2026-12-10 |
 | Decisores | Richard (aprovação), Claude (proposta) |
 | Substitui | — (complementa a AT-10) |

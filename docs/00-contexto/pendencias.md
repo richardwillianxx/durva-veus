@@ -45,11 +45,11 @@
 ### PD-08 — Rastreio automático
 - O código de rastreio é informado pela dona ao marcar "enviado"; a atualização automática do status pelo Melhor Envio (webhook de rastreio) ficou para depois do lançamento. Confirmar se é necessária já no MVP.
 
-### PD-09 — Vídeos e fotos da landing imersiva
-- **O quê:** dois vídeos curtos (véu caindo sobre a cabeça; modelo de véu virando o rosto), foto do véu em luz natural, close da renda e uma foto por coleção. Detalhe na [especificação](../11-agentes/specs/2026-12-10-landing-imersiva-design.md#4-vídeos-e-imagens).
-- **Pode ser IA**, desde que o véu mostrado seja um véu real da Durva (gerado a partir da foto dele). Catálogo e páginas de produto usam só fotos reais (CDC art. 37).
-- **Decidir:** filmagem ou IA, e quem produz.
-- **Bloqueia:** a landing final. O código avança com quadros provisórios.
+### PD-09 — Fotos das coleções da landing
+- **O quê:** uma foto por coleção (missa, noivas, primeira comunhão, infantil) para os arcos da landing. Hoje os arcos mostram uma textura de renda provisória.
+- O véu da abertura é desenhado em WebGL (não precisa de vídeo nem de modelo). Catálogo e páginas de produto usam só fotos reais dos véus da Durva (CDC art. 37).
+- **Decidir:** quem fotografa e quando.
+- **Bloqueia:** só o acabamento dos arcos; a landing já funciona.
 
 ## Divergências abertas
 

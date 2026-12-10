@@ -14,6 +14,7 @@
 |---|---|---|---|
 | [CHG-20261208-01](#chg-20261208-01) | 08/12/2026 | `docs`, `chore` | Criação do repositório: `docs/` completo, `CLAUDE.md`, `AGENTS.md`, skills e template de PR |
 | [CHG-20261208-02](#chg-20261208-02) | 08/12/2026 | `chore(agentes)`, `docs` | 9 skills novas (Better Auth, Drizzle, Playwright, Next.js, diretrizes de UI) e versões da stack fixadas (AT-10: Node 26, Next 16.5, TypeScript 6.0, PostgreSQL 18) |
+| [CHG-20261210-01](#chg-20261210-01) | 10/12/2026 | `docs` | Especificação e plano da landing imersiva "O véu que se revela"; AT-12 (GSAP, Lenis, Three.js) proposta; PD-09 (vídeos) |
 | [CHG-20261208-03](#chg-20261208-03) | 08/12/2026 | `feat`, `test`, `chore`, `docs` | MVP completo (MOD-01..09): loja, checkout com Mercado Pago, frete Melhor Envio, conta e LGPD, avaliações, painel com 2FA, SEO, testes TO-01..20 |
 
 ---
@@ -109,3 +110,31 @@ Entregar o MVP planejado em 08/12/2026, seguindo as decisões AT-01..10 e as reg
 
 ### Testes alterados
 Nenhum teste existente foi afrouxado. Testes ajustados durante o trabalho: dados de teste (IDs únicos do Mercado Pago, admin real para chaves estrangeiras) e o payload do cartão passou a ser estrito (agora recusa `cardNumber`/`securityCode`).
+
+<a id="chg-20261210-01"></a>
+## CHG-20261210-01 — Especificação e plano da landing imersiva
+
+| Campo | Valor |
+|---|---|
+| Data | 2026-12-10 |
+| Tipo | `docs` |
+| Escopo | `docs/11-agentes/specs/`, `docs/11-agentes/planos/`, `docs/02-arquitetura/`, `docs/00-contexto/pendencias.md` |
+| IDs relacionados | LOJ-01, AT-12 (proposta), PD-09, TO-20 |
+| Autor | Claude (pedido do Richard, com referências "ORYZO" e "Ele segue o seu mouse") |
+| Skills utilizadas | `writing-plans` |
+| Branch / PR | `docs/landing-imersiva` |
+
+### O que mudou
+- Especificação da landing com 6 cenas (véu em WebGL, véu caindo com a rolagem, rosto que acompanha o cursor, tipografia gigante, coleções de lado, transição para a loja), modos completo, celular e estático, orçamento de desempenho, SEO, acessibilidade e regras para vídeo gerado por IA.
+- Plano em 8 tarefas com testes.
+- AT-12 proposta: GSAP 3.15.1, Lenis 1.3.30 e Three 0.187.0, só na landing.
+- PD-09: vídeos e fotos.
+
+### Por quê
+O Richard quer uma landing "extremamente chique e interativa" na página inicial, no nível das referências enviadas.
+
+### Testes
+Só documentação; links verificados.
+
+### Pendências e riscos
+AT-12 precisa de aprovação (inclusive a licença da GSAP, que não é MIT). A landing final depende dos vídeos (PD-09).

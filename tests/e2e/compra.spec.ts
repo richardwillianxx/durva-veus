@@ -17,11 +17,16 @@ test("TO-19 do véu ao checkout, com total calculado no servidor", async ({ page
   const add = page.getByRole("button", { name: "Adicionar ao carrinho" });
   test.skip(!(await add.isVisible()), "véu esgotado");
   await add.click();
-  await expect(page.getByRole("status")).toContainText("Adicionado");
+  // O carrinho lateral abre com o véu e o subtotal calculado no servidor (LOJ-04).
+  const carrinho = page.getByRole("dialog", { name: "Carrinho" });
+  await expect(carrinho).toContainText("Adicionado ao carrinho");
+  await expect(carrinho.getByText("Subtotal")).toBeVisible();
+  await carrinho.getByRole("button", { name: "Continuar comprando" }).click();
+  await expect(carrinho).toBeHidden();
 
   await page.goto("/carrinho");
   await expect(page.getByText("Subtotal")).toBeVisible();
-  await page.getByRole("link", { name: "Finalizar compra" }).click();
+  await page.getByRole("main").getByRole("link", { name: "Finalizar compra" }).click();
 
   await page.getByLabel("Nome completo").fill("Maria Silva");
   await page.getByRole("textbox", { name: "E-mail" }).fill("maria.teste@exemplo.com");

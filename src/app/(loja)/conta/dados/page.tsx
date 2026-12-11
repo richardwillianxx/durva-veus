@@ -41,7 +41,7 @@ export default async function MeusDadosPage() {
         </p>
         <a
           href="/api/conta/exportar"
-          className="border-foreground inline-flex min-h-11 items-center border px-5 text-sm tracking-widest uppercase"
+          className="border-foreground inline-flex min-h-11 items-center rounded-full border px-5 text-sm tracking-widest uppercase"
         >
           Baixar (JSON)
         </a>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useCart } from "@/lib/cart-store";
+import { useCartDrawer } from "@/lib/cart-drawer-store";
 import { formatBRL, splitInstallments } from "@/lib/money";
 import { cn } from "@/lib/utils";
 import { ShippingEstimator } from "./shipping-estimator";
@@ -27,6 +28,7 @@ export function BuyBox({
   const [size, setSize] = useState(firstAvailable.size);
   const selected = sizes.find((v) => v.size === size) ?? sizes[0]!;
   const add = useCart((s) => s.add);
+  const showCart = useCartDrawer((s) => s.show);
   const [added, setAdded] = useState(false);
   const soldOut = selected.stock <= 0;
   const allSoldOut = variants.every((v) => v.stock <= 0);
@@ -35,7 +37,7 @@ export function BuyBox({
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <p className="text-2xl font-light">{formatBRL(selected.priceCents)}</p>
+        <p className="text-[1.6rem]">{formatBRL(selected.priceCents)}</p>
         {maxInstallments > 1 && (
           <p className="text-muted-foreground text-sm">
             ou até {maxInstallments}x de {formatBRL(installment)} no cartão
@@ -44,7 +46,9 @@ export function BuyBox({
       </div>
 
       <fieldset>
-        <legend className="mb-2 text-xs tracking-[0.2em] uppercase">Cor: {color}</legend>
+        <legend className="eyebrow mb-3 text-[#111111]">
+          Cor — <span className="tracking-normal normal-case">{color}</span>
+        </legend>
         <div className="flex flex-wrap gap-2">
           {colors.map((c) => (
             <Option
@@ -65,8 +69,10 @@ export function BuyBox({
       </fieldset>
 
       <fieldset>
-        <legend className="mb-2 flex w-full justify-between text-xs tracking-[0.2em] uppercase">
-          <span>Tamanho: {selected.size}</span>
+        <legend className="eyebrow mb-3 flex w-full justify-between text-[#111111]">
+          <span>
+            Tamanho — <span className="tracking-normal normal-case">{selected.size}</span>
+          </span>
           <Link href="/como-usar#medidas" className="tracking-normal normal-case underline">
             Guia de medidas
           </Link>
@@ -103,14 +109,15 @@ export function BuyBox({
           onClick={() => {
             add(selected.id);
             setAdded(true);
+            showCart({ justAdded: true });
           }}
         >
           Adicionar ao carrinho
         </Button>
       )}
       {!soldOut && (
-        <div className="border-border border-t pt-4">
-          <p className="mb-2 text-xs tracking-[0.2em] uppercase">Calcular frete</p>
+        <div className="bg-soft rounded-3xl p-5">
+          <p className="eyebrow mb-3 text-[#111111]">Calcular frete</p>
           <ShippingEstimator lines={[{ variantId: selected.id, quantity: 1 }]} />
         </div>
       )}
@@ -149,8 +156,10 @@ function Option({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "min-h-11 min-w-11 border px-4 text-sm",
-        selected ? "border-foreground" : "border-border bg-surface",
+        "min-h-12 min-w-24 rounded-full border px-5 text-sm transition-colors",
+        selected
+          ? "border-foreground bg-foreground text-background"
+          : "border-border bg-surface hover:border-foreground",
         disabled && "text-muted-foreground line-through opacity-60",
       )}
     >

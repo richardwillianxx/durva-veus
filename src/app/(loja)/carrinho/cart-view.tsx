@@ -76,7 +76,7 @@ export function CartView() {
     <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_320px]">
       <div>
         {unavailable.length > 0 && (
-          <div role="alert" className="border-danger text-danger mb-4 border p-3 text-sm">
+          <div role="alert" className="border-danger text-danger mb-4 rounded-2xl border p-3 text-sm">
             {unavailable.length === 1
               ? "Um item não está mais disponível."
               : "Alguns itens não estão mais disponíveis."}{" "}
@@ -110,7 +110,7 @@ export function CartView() {
                     <button
                       type="button"
                       aria-label={`Diminuir quantidade de ${l.productName}`}
-                      className="border-border flex size-11 items-center justify-center border"
+                      className="border-border flex size-11 items-center justify-center rounded-full border"
                       onClick={() => setQuantity(l.variantId, l.quantity - 1)}
                       disabled={l.quantity <= 1}
                     >
@@ -122,7 +122,7 @@ export function CartView() {
                     <button
                       type="button"
                       aria-label={`Aumentar quantidade de ${l.productName}`}
-                      className="border-border flex size-11 items-center justify-center border"
+                      className="border-border flex size-11 items-center justify-center rounded-full border"
                       onClick={() => setQuantity(l.variantId, l.quantity + 1)}
                       disabled={l.quantity >= Math.min(MAX_QTY_PER_LINE, l.stock)}
                     >
@@ -144,7 +144,7 @@ export function CartView() {
           })}
         </ul>
       </div>
-      <aside className="border-border bg-surface flex h-fit flex-col gap-5 border p-5">
+      <aside className="border-border bg-surface flex h-fit flex-col gap-5 rounded-3xl border p-5">
         <div>
           <h2 className="mb-3 text-xs tracking-[0.2em] uppercase">Calcular entrega</h2>
           <ShippingEstimator lines={lines} />

@@ -106,18 +106,18 @@ export default async function VeuPage({ params }: PageProps<"/veus/[slug]">) {
   ]).replace(/</g, "\\u003c");
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 lg:px-12 lg:py-10">
+    <div className="mx-auto max-w-[1360px] px-4 py-6 lg:px-10 lg:py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <nav aria-label="Trilha" className="text-muted-foreground mb-4 text-xs">
+      <nav aria-label="Trilha" className="text-muted-foreground mb-6 text-[0.8rem]">
         <Link href="/veus">Véus</Link> / <Link href={`/colecoes/${p.category.slug}`}>{p.category.name}</Link>
       </nav>
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
+      <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <Gallery images={p.images} name={p.name} />
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-7 lg:sticky lg:top-28 lg:self-start">
           <div>
-            <p className="text-muted-foreground text-xs tracking-[0.2em] uppercase">{p.category.name}</p>
-            <div className="mt-1 flex items-start justify-between gap-4">
-              <h1 className="text-2xl font-light lg:text-3xl">{p.name}</h1>
+            <p className="eyebrow">{p.category.name}</p>
+            <div className="mt-3 flex items-start justify-between gap-4">
+              <h1 className="font-display text-[2.75rem] leading-none lg:text-[3.75rem]">{p.name}</h1>
               <FavoriteButton productId={p.id} initial={isFavorite} slug={p.slug} />
             </div>
             {p.reviewAverage && (
@@ -137,7 +137,7 @@ export default async function VeuPage({ params }: PageProps<"/veus/[slug]">) {
             maxInstallments={commerce.maxInstallments}
             stockAlert={<StockAlertForm productId={p.id} />}
           />
-          <ul className="border-border text-muted-foreground flex flex-col gap-1 border-y py-4 text-sm">
+          <ul className="bg-soft text-muted-foreground flex flex-col gap-1.5 rounded-3xl p-6 text-sm">
             <li>Entrega para todo o Brasil — calcule o frete no carrinho</li>
             <li>Retirada em mãos grátis</li>
             <li>Embalagem de presente com cartão opcional</li>
@@ -150,27 +150,27 @@ export default async function VeuPage({ params }: PageProps<"/veus/[slug]">) {
           </ul>
           {p.description && (
             <section>
-              <h2 className="mb-2 text-xs tracking-[0.2em] uppercase">Descrição</h2>
+              <h2 className="eyebrow mb-3">Descrição</h2>
               <p className="leading-relaxed whitespace-pre-line">{p.description}</p>
             </section>
           )}
           {p.careInstructions && (
             <section>
-              <h2 className="mb-2 text-xs tracking-[0.2em] uppercase">Como cuidar</h2>
+              <h2 className="eyebrow mb-3">Como cuidar</h2>
               <p className="leading-relaxed whitespace-pre-line">{p.careInstructions}</p>
             </section>
           )}
         </div>
       </div>
 
-      <section id="avaliacoes" className="border-border mt-14 border-t pt-8">
-        <h2 className="text-xl font-light">Avaliações</h2>
+      <section id="avaliacoes" className="border-border mt-24 border-t pt-12">
+        <h2 className="font-display text-4xl lg:text-5xl">Avaliações</h2>
         {p.reviews.length === 0 ? (
           <p className="text-muted-foreground mt-3">Ainda não há avaliações deste véu.</p>
         ) : (
           <ul className="mt-6 grid gap-6 md:grid-cols-2">
             {p.reviews.map((r) => (
-              <li key={r.id} className="border-border bg-surface border p-4">
+              <li key={r.id} className="bg-soft rounded-3xl p-6">
                 <div className="flex items-center justify-between">
                   <Stars value={r.rating} />
                   <span className="text-muted-foreground text-xs">{r.displayName}</span>

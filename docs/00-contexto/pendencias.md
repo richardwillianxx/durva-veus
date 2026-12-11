@@ -45,6 +45,15 @@
 ### PD-08 — Rastreio automático
 - O código de rastreio é informado pela dona ao marcar "enviado"; a atualização automática do status pelo Melhor Envio (webhook de rastreio) ficou para depois do lançamento. Confirmar se é necessária já no MVP.
 
+### PD-09 — Vídeos e fotos da página inicial
+- **Vídeos:** os três estão na página desde 11/12/2026 (`public/landing/`), gerados no Google Flow pelo Richard: véu com capuz flutuando (abertura), véu flutuando que vira uma mantilha de renda de rosas usada por uma mulher de costas (rolagem) e close dessa renda (detalhe). **Falta confirmar** que os dois modelos mostrados (o véu com capuz e a mantilha de rosas) são véus que a Durva vende (CDC art. 37); se não forem, gerar de novo a partir das fotos deles. Como gerar e preparar: [`design-system.md` › Vídeos](../10-design/design-system.md#vídeos-da-página-inicial-pd-09).
+- **Fotos:** as das coleções saem da foto mais recente de cada coleção; faltam as fotos reais dos véus (PD-03).
+- **Bloqueia:** só o acabamento visual; a página funciona sem eles.
+
+### PD-10 — Confirmar o visual moderno com a dona
+- **O quê:** mostrar a ela o visual em fundo branco (DC-13) e o canvas; registrar a confirmação ou os ajustes.
+- **Bloqueia:** lançamento.
+
 ## Divergências abertas
 
 ### DV-01 — Estoque "reservado" no Pix

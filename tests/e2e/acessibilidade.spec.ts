@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { settleAnimations } from "./helpers";
 
 /** TO-20: páginas principais sem violações graves de acessibilidade, nos três tamanhos (projetos do config). */
 const pages = [
@@ -22,6 +23,7 @@ for (const path of pages) {
     // Fecha o banner de cookies para analisar a página (o banner é analisado no teste abaixo).
     const recusar = page.getByRole("button", { name: "Recusar" });
     if (await recusar.isVisible().catch(() => false)) await recusar.click();
+    await settleAnimations(page);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();

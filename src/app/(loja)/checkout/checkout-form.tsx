@@ -251,7 +251,7 @@ export function CheckoutForm({
               {options.map((o) => (
                 <label
                   key={o.id}
-                  className="border-border bg-surface has-checked:border-foreground flex min-h-12 cursor-pointer items-center gap-3 border px-3"
+                  className="border-border bg-surface has-checked:border-foreground flex min-h-12 cursor-pointer items-center gap-3 rounded-full border px-3"
                 >
                   <input
                     type="radio"
@@ -282,7 +282,7 @@ export function CheckoutForm({
                 <Label className="sm:col-span-6">
                   Endereço salvo
                   <select
-                    className="border-border bg-surface h-11 border px-2"
+                    className="border-border bg-surface h-11 rounded-full border px-2"
                     onChange={(e) => {
                       const a = savedAddresses.find((x) => x.id === e.target.value);
                       if (!a) return;
@@ -355,7 +355,7 @@ export function CheckoutForm({
               <Label className="sm:col-span-2">
                 Estado
                 <select
-                  className="border-border bg-surface h-11 border px-2"
+                  className="border-border bg-surface h-11 rounded-full border px-2"
                   autoComplete="shipping address-level1"
                   value={address.state}
                   onChange={(e) => setAddress({ ...address, state: e.target.value })}
@@ -461,7 +461,7 @@ export function CheckoutForm({
         </Section>
       </div>
 
-      <aside className="border-border bg-surface h-fit border p-5 lg:sticky lg:top-6">
+      <aside className="border-border bg-surface h-fit rounded-3xl border p-5 lg:sticky lg:top-6">
         <h2 className="mb-4 text-xs tracking-[0.2em] uppercase">Resumo</h2>
         <ul className="border-border flex flex-col gap-3 border-b pb-4 text-sm">
           {cart.lines.map((l) => (

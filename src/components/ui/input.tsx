@@ -5,7 +5,7 @@ export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInp
   return (
     <input
       className={cn(
-        "border-border bg-surface text-foreground placeholder:text-muted-foreground aria-invalid:border-danger h-11 w-full border px-3 text-[0.95rem]",
+        "border-border bg-surface text-foreground placeholder:text-muted-foreground aria-invalid:border-danger focus:border-foreground h-12 w-full rounded-full border px-5 text-[0.95rem] transition-colors",
         className,
       )}
       {...props}
@@ -17,7 +17,7 @@ export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<H
   return (
     <textarea
       className={cn(
-        "border-border bg-surface min-h-20 w-full resize-none border px-3 py-2.5 text-[0.95rem]",
+        "border-border bg-surface focus:border-foreground min-h-24 w-full resize-none rounded-2xl border px-5 py-3 text-[0.95rem] transition-colors",
         className,
       )}
       {...props}
@@ -26,7 +26,7 @@ export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<H
 }
 
 export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
-  return <label className={cn("flex flex-col gap-1.5 text-[0.8rem]", className)} {...props} />;
+  return <label className={cn("flex flex-col gap-2 text-[0.8rem]", className)} {...props} />;
 }
 
 export function FieldError({ message }: { message?: string }) {

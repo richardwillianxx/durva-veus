@@ -16,7 +16,7 @@ export function VeilImage({
   priority?: boolean;
 }) {
   return (
-    <div className={cn("relative aspect-[4/5] overflow-hidden bg-[#EFEFEA]", className)}>
+    <div className={cn("bg-photo relative aspect-[4/5] overflow-hidden rounded-2xl", className)}>
       {src ? (
         <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
       ) : (
@@ -26,8 +26,8 @@ export function VeilImage({
           aria-label={alt}
           className="absolute inset-0 m-auto h-1/2 w-1/2"
         >
-          <path d="M20 120 C25 30 95 30 100 120" fill="none" stroke="#6E7F6A" strokeWidth="2" />
-          <path d="M38 120 C42 60 78 60 82 120" fill="none" stroke="#2E2E2E" strokeWidth="1.5" />
+          <path d="M20 120 C25 30 95 30 100 120" fill="none" stroke="#C9C4BA" strokeWidth="1.2" />
+          <path d="M38 120 C42 60 78 60 82 120" fill="none" stroke="#C9C4BA" strokeWidth="1" />
         </svg>
       )}
     </div>

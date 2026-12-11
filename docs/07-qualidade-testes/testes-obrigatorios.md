@@ -36,7 +36,7 @@ CI (GitHub Actions): lint, typecheck, unitários, integração (Postgres de serv
 | TO-17 | Arrependimento dentro de 7 dias é aceito; fora do prazo, recusado com mensagem clara | RN-05-003 | Coberto — `conta.test.ts` |
 | TO-18 | Logs e eventos do Sentry não contêm CPF, e-mail, telefone ou endereço | SEG-22 | Coberto — `lgpd-campos.test.ts`, `sentry-scrub.test.ts`, `audit.test.ts` |
 | TO-19 | Compra de ponta a ponta (Pix e cartão, sandbox) em celular e desktop | MOD-02..05 | Parcial — `compra.spec.ts` até o checkout; pagamento confirmado exige sandbox (`E2E_MP_SANDBOX=1`) |
-| TO-20 | Páginas principais sem violações graves de acessibilidade (axe) nos três tamanhos | telas.md | Coberto — `acessibilidade.spec.ts` (390, 820, 1280 px) |
+| TO-20 | Páginas principais sem violações graves de acessibilidade (axe) nos três tamanhos | telas.md | Coberto — `acessibilidade.spec.ts` e `landing.spec.ts` (página inicial com e sem movimento; o axe mede depois das animações de entrada), em 390, 820 e 1280 px |
 
 ## Checklist de lançamento
 - [ ] TO-01..20 verdes no CI.

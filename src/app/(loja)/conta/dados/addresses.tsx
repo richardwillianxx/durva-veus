@@ -41,7 +41,7 @@ export function AddressBook({ addresses }: { addresses: Address[] }) {
       {addresses.length === 0 && <p className="text-muted-foreground text-sm">Nenhum endereço salvo.</p>}
       <ul className="flex flex-col gap-3">
         {addresses.map((a) => (
-          <li key={a.id} className="border-border bg-surface border p-3 text-sm">
+          <li key={a.id} className="border-border bg-surface rounded-2xl border p-3 text-sm">
             <p>
               {a.recipientName} {a.isDefault && <span className="text-accent-strong text-xs">(padrão)</span>}
             </p>
@@ -114,7 +114,7 @@ export function AddressBook({ addresses }: { addresses: Address[] }) {
           <Label>
             Estado
             <select
-              className="border-border bg-surface h-11 border px-2"
+              className="border-border bg-surface h-11 rounded-full border px-2"
               value={f.state}
               onChange={set("state")}
             >

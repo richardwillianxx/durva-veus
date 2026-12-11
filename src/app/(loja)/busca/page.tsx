@@ -23,7 +23,7 @@ export default async function BuscaPage({ searchParams }: PageProps<"/busca">) {
   return (
     <>
       <form action="/busca" role="search" className="mx-auto max-w-7xl px-4 pt-8 lg:px-12">
-        <label className="border-border bg-surface flex h-12 items-center gap-2 border px-3">
+        <label className="border-border bg-surface flex h-12 items-center gap-2 rounded-full border px-3">
           <Search className="text-muted-foreground size-4" aria-hidden />
           <span className="sr-only">Buscar véus</span>
           <input

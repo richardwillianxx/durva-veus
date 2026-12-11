@@ -13,6 +13,18 @@ const jost = localFont({
   display: "swap",
 });
 
+// Cormorant Garamond (OFL 1.1), também hospedada no projeto: títulos em serifa fina.
+const cormorant = localFont({
+  src: [
+    { path: "../fonts/cormorant-garamond-latin-300-normal.woff2", weight: "300", style: "normal" },
+    { path: "../fonts/cormorant-garamond-latin-300-italic.woff2", weight: "300", style: "italic" },
+    { path: "../fonts/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/cormorant-garamond-latin-400-italic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: { default: "Durva Véus", template: "%s | Durva Véus" },
@@ -21,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={jost.variable}>
+    <html lang="pt-BR" className={`${jost.variable} ${cormorant.variable}`}>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

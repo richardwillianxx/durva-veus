@@ -15,7 +15,7 @@ export function StockAlertForm({ productId }: { productId: string }) {
   if (done) return <p className="text-sm">Pronto! Avisaremos por e-mail quando este véu voltar.</p>;
   return (
     <form
-      className="border-border bg-surface flex flex-col gap-3 border p-4"
+      className="bg-soft flex flex-col gap-3 rounded-3xl p-5"
       onSubmit={(e) => {
         e.preventDefault();
         start(async () => {

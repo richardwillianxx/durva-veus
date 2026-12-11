@@ -15,7 +15,7 @@ Loja online própria da **Durva Véus**, que vende véus (missa, noivas, primeir
 - **Pagamento**: Mercado Pago (Pix e cartão de qualquer bandeira) ([AT-05](../docs/02-arquitetura/adr/AT-05-mercado-pago.md)). **Frete**: API do Melhor Envio + retirada em mãos ([AT-06](../docs/02-arquitetura/adr/AT-06-melhor-envio-e-retirada.md)).
 - **Hospedagem**: VPS Hostinger KVM 2 (São Paulo) + Coolify (Docker) + Cloudflare na frente; fotos e backups no Cloudflare R2 ([AT-02](../docs/02-arquitetura/adr/AT-02-vps-hostinger-coolify-cloudflare.md), [AT-07](../docs/02-arquitetura/adr/AT-07-cloudflare-r2.md)).
 - **E-mails**: Resend. **Aviso de venda no celular da dona**: bot do Telegram ([AT-08](../docs/02-arquitetura/adr/AT-08-resend-e-telegram.md)).
-- **Identidade visual**: Minimalista (Jost; off-white, grafite e sálvia) — [`docs/10-design/design-system.md`](../docs/10-design/design-system.md).
+- **Identidade visual**: marca Minimalista (DC-10) com visual moderno em fundo branco (DC-13): Cormorant nos títulos, Jost no texto, sálvia como acento — [`docs/10-design/design-system.md`](../docs/10-design/design-system.md).
 - **Equipe**: 1 dev (Richard) + agentes de IA. A cliente é a dona da Durva Véus.
 
 | Fase | Conteúdo | Status |
@@ -57,7 +57,7 @@ Contexto: [`docs/00-contexto/visao-geral.md`](../docs/00-contexto/visao-geral.md
 ```
 src/
   app/
-    (loja)/            loja: home, véus, coleções, busca, véu, carrinho, checkout, pedido/[id], conta, entrar, institucionais, políticas
+    (loja)/            loja: página inicial, véus, coleções, busca, véu, carrinho, checkout, pedido/[id], conta, entrar, institucionais, políticas
     admin/             entrar, 2fa (ativação) e (painel)/ — resumo, pedidos, véus, avaliações, clientes, auditoria (exige 2FA)
     api/               auth, health, webhooks/mercado-pago, uploads/assinar, conta/exportar, merchant-feed, cron/expirar-pix
     sitemap.ts robots.ts
@@ -68,8 +68,8 @@ src/
     integrations/      mercado-pago, email (Resend), telegram, r2, turnstile
     auth/              Better Auth (index), regras puras (policy) e guardas (guards)
     lib/               limite de requisições, IP, hash/tokens
-  components/          ui/ (base), brand/ (logo), loja/, auth/, admin/
-  content/             textos das políticas
+  components/          ui/ (base), brand/ (logo), home/ (página inicial e vídeos), loja/ (inclui o carrinho lateral), auth/, admin/
+  content/             textos das políticas e vídeos da página inicial (landing-media.ts)
   lib/                 dinheiro, validação, carrinho, cookies, cabeçalhos de segurança, Sentry
   instrumentation*.ts  Sentry e migrations ao subir
 drizzle/               migrations SQL versionadas (geradas + personalizadas)

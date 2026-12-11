@@ -30,7 +30,7 @@ export function CookieBanner() {
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookies-titulo"
-      className="border-border bg-surface fixed inset-x-0 bottom-0 z-50 border-t p-4 shadow-lg sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-md sm:border"
+      className="border-border bg-surface fixed inset-x-0 bottom-0 z-50 border-t p-4 shadow-lg sm:inset-x-auto sm:right-4 sm:bottom-4 sm:max-w-md sm:rounded-3xl sm:border"
     >
       <h2 id="cookies-titulo" className="text-sm font-medium">
         Cookies
@@ -61,14 +61,14 @@ export function CookieBanner() {
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button
           type="button"
-          className="border-foreground min-h-11 border px-3 text-sm"
+          className="border-foreground min-h-11 rounded-full border px-3 text-sm"
           onClick={() => decide(false, false)}
         >
           Recusar
         </button>
         <button
           type="button"
-          className="border-foreground min-h-11 border px-3 text-sm"
+          className="border-foreground min-h-11 rounded-full border px-3 text-sm"
           onClick={() => decide(true, true)}
         >
           Aceitar

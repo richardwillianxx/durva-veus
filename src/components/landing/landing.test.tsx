@@ -4,11 +4,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const push = vi.fn();
 const prefetch = vi.fn();
+// no Vitest a importação de imagem vira texto; o Next a transforma em objeto com as medidas
+vi.mock("./veil/veu-teste.webp", () => ({ default: { src: "/veu-teste.webp", width: 1122, height: 1402 } }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push, prefetch }) }));
 
 import { EnterStore } from "./enter-store";
 import { Marquee } from "./marquee";
-import { StaticVeil } from "./static-veil";
+import { VeilStage, VEIL_ALT } from "./veil/veil-stage";
 
 function mockReducedMotion(reduce: boolean) {
   window.matchMedia = vi.fn((query: string) => ({
@@ -60,8 +62,9 @@ describe("LOJ-01 landing — componentes", () => {
     expect(push).not.toHaveBeenCalled();
   });
 
-  it("deve descrever o véu estático para leitores de tela", () => {
-    render(<StaticVeil />);
-    expect(screen.getByRole("img", { name: "Véu de tule com borda de renda" })).toBeInTheDocument();
+  it("deve mostrar a foto do véu, sem WebGL, quando a pessoa prefere menos movimento", () => {
+    render(<VeilStage mode="static" onReady={() => {}} active />);
+    expect(screen.getByRole("img", { name: VEIL_ALT })).toBeInTheDocument();
+    expect(screen.queryByTestId("veil-canvas")).not.toBeInTheDocument();
   });
 });

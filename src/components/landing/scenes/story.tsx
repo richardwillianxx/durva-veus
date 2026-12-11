@@ -84,7 +84,7 @@ export function Story() {
   }, [mode]);
 
   return (
-    <section ref={sectionRef} aria-label="O véu" className="story relative bg-[#171512] text-[#F6F2EA]">
+    <section ref={sectionRef} aria-label="O véu" className="story relative bg-[#0F0906] text-[#F6F2EA]">
       <div ref={stageRef} data-step="0" className="story-stage sticky top-0 h-dvh overflow-hidden">
         <div aria-hidden="true" className="story-glow absolute inset-0" />
         <VeilStage mode={mode} onReady={onReady} active={active} />
@@ -97,7 +97,7 @@ export function Story() {
           <p className="text-[11px] tracking-[0.45em] text-[#C9D1C5] uppercase">
             Véus para missa · noiva · primeira comunhão
           </p>
-          <h1 className="landing-serif hero-title max-w-[14ch] text-[clamp(44px,8vw,112px)] leading-[0.95] font-light">
+          <h1 className="landing-serif hero-title max-w-[14ch] text-[clamp(44px,7vw,104px)] leading-[0.95] font-light">
             <span>Delicadeza</span> <span>para</span> <span>os</span> <span>momentos</span>{" "}
             <em className="text-[#C9D1C5]">
               <span>de</span> <span>fé</span>

@@ -3,17 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 import type { ExperienceMode } from "@/lib/landing/mode";
 import type { VeilPose } from "@/lib/landing/sequence";
-import { StaticVeil } from "../static-veil";
-import type { VeilController } from "./veil-gl";
+import Image from "next/image";
+import type { VeilController } from "./photo-veil-gl";
+import veilPhoto from "./veu-teste.webp";
 
 export type VeilStageHandle = {
   setPose(p: VeilPose): void;
   setPointer(x: number, y: number, s: number): void;
 };
 
+/** Texto alternativo da foto do véu (a foto também é o modo estático). */
+export const VEIL_ALT = "Véu de tule com capuz, borda de renda floral, laço de cetim e pérolas";
+
 /**
- * Palco do véu: mostra o SVG estático e, nos modos com movimento, carrega o WebGL depois do
- * primeiro desenho. Falhou (sem WebGL, contexto perdido)? Fica o SVG, sem erro para a cliente.
+ * Palco do véu: mostra a foto (que é também o modo estático e a imagem principal da página) e,
+ * nos modos com movimento, carrega o WebGL depois do primeiro desenho. Falhou (sem WebGL,
+ * contexto perdido)? Fica a foto, sem erro para a cliente.
  */
 export function VeilStage({
   mode,
@@ -51,9 +56,13 @@ export function VeilStage({
     };
     const boot = async () => {
       try {
-        const { createVeil } = await import("./veil-gl");
-        if (cancelled) return;
-        controller = createVeil(canvas, mode === "full" ? "high" : "low");
+        const { createPhotoVeil } = await import("./photo-veil-gl");
+        const created = await createPhotoVeil(canvas, veilPhoto.src);
+        if (cancelled) {
+          created.dispose();
+          return;
+        }
+        controller = created;
         controllerRef.current = controller;
         resize();
         controller.start();
@@ -96,9 +105,16 @@ export function VeilStage({
   return (
     <div className="absolute inset-0">
       <div
-        className={`absolute inset-0 flex items-start justify-center pt-[13vh] transition-opacity duration-1000 md:items-center md:pt-0 ${live ? "opacity-0" : "opacity-100"}`}
+        className={`veil-photo absolute inset-0 flex items-center justify-center transition-opacity duration-1000 portrait:items-start portrait:pt-[12dvh] ${live ? "opacity-0" : "opacity-100"}`}
       >
-        <StaticVeil className="h-[44vh] w-auto max-w-[80vw] md:h-[62vh]" />
+        {/* mesmas medidas do photoBox() do WebGL, para a troca não pular */}
+        <Image
+          src={veilPhoto}
+          alt={VEIL_ALT}
+          priority
+          sizes="(orientation: portrait) 90vw, 62vh"
+          className="veil-photo-img h-[min(78dvh,112.5vw)] w-auto"
+        />
       </div>
       {mode && mode !== "static" && (
         <canvas

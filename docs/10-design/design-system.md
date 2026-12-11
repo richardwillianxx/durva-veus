@@ -32,7 +32,7 @@
 - Corpo: 14–17 px, `line-height` 1,5–1,6.
 
 ## Landing editorial (`/`)
-- **Cores:** fundo `#171512`, texto `#F6F2EA`, sálvia clara `#C9D1C5`, apoio `#D8D2C6`; seções claras `#F6F2EA` e `#ECE5D8`.
+- **Cores:** fundo `#171512` (abertura do véu: `#0F0906`, no tom da foto), texto `#F6F2EA`, sálvia clara `#C9D1C5`, apoio `#D8D2C6`; seções claras `#F6F2EA` e `#ECE5D8`.
 - **Títulos:** Cormorant Garamond 300/400 (normal e itálico), hospedada no projeto (`src/fonts/`, licença OFL), via `next/font/local` só no layout da landing. Corpo e rótulos seguem com Jost.
 - **Botões:** pílula 52 px, caixa alta, `letter-spacing` 0,28em (claro sobre fundo escuro; contorno no cabeçalho).
 - **Movimento:** curva `cubic-bezier(0.2, 0.7, 0.2, 1)`; nada se mexe com `prefers-reduced-motion: reduce`, e a faixa em movimento tem botão de pausa.

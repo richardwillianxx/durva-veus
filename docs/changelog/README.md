@@ -171,3 +171,30 @@ O Richard quis ver a landing sem GSAP antes de decidir e trocou a pessoa por um 
 ### Pendências e riscos
 - Fotos das coleções (PD-09); textos da landing a revisar com a dona.
 - O WebGL foi conferido em navegador sem placa de vídeo (SwiftShader); vale olhar num celular real.
+
+## CHG-20261211-01 — Véu realista na abertura da landing
+
+| Campo | Valor |
+|---|---|
+| Data | 2026-12-11 |
+| Tipo | `feat` |
+| Escopo | `src/components/landing/veil/`, `src/components/landing/scenes/story.tsx`, `src/app/(landing)/landing.css`, docs |
+| IDs relacionados | LOJ-01, PD-09, TO-20 |
+| Autor | Claude (pedido do Richard: "queria algo mais realista", com as imagens do véu) |
+| Skills utilizadas | `tdd`, `vitest`, `playwright-best-practices` |
+| Branch / PR | `feat/landing-imersiva` (PR #4) |
+
+### O que mudou
+- O véu desenhado em código (`veil-gl.ts`) e o SVG estático saíram. Entrou `photo-veil-gl.ts`: a foto do véu animada em WebGL puro (flutua, vento na barra, cursor empurra o tule e acende luz quente, rolagem gira e aproxima da renda, até 2,68×).
+- A mesma foto é o modo estático e a imagem principal (`next/image` com `priority`), nas mesmas medidas do WebGL.
+- Notebook: título à esquerda e foto à direita; ela volta ao centro quando a câmera se aproxima. Fundo da abertura no tom da foto e sombra nos textos.
+- Imagem provisória gerada por IA, enviada pelo Richard (PD-09). Nenhuma dependência nova.
+
+### Testes
+- Vitest da landing: 7 passando (novos: posição da foto em tela deitada e em pé, limite da aproximação, foto no modo sem movimento).
+- Playwright `landing.spec.ts` + `acessibilidade.spec.ts` (celular, tablet, notebook): 54 passando.
+- `lint`, `typecheck`, `format:check` e `build` sem erros.
+
+### Pendências e riscos
+- Trocar a imagem por um véu real da Durva antes de publicar (CDC art. 37).
+

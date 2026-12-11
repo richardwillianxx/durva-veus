@@ -6,6 +6,7 @@
 > - Sem vídeo e sem sequência de quadros; a PD-09 fica só com as fotos das coleções. Cenas 4–6, faixa com pausa e modos (completo, celular, estático) seguem como descritos.
 > - A tipografia gigante usa contorno e preenchimento (não foto dentro das letras) e a transição para a loja é um círculo que cresce a partir do botão (sem View Transitions).
 > - As fotos de referência enviadas pelo Richard servem só como inspiração visual e **não** entram no site.
+> - **11/12/2026:** o véu desenhado em código foi trocado por uma **foto realista** (capuz de tule sem manequim, "manequim invisível") animada em WebGL: flutua, a barra balança com o vento, o cursor empurra o tule e acende uma luz quente, a rolagem gira e aproxima da renda. No notebook a foto fica à direita e o título à esquerda. A foto atual é provisória (PD-09).
 > - Se ele quiser mais, a [AT-12](../../02-arquitetura/adr/AT-12-bibliotecas-de-animacao-da-landing.md) continua como alternativa.
 
 > **Referências do Richard:** site "ORYZO" (3D com rolagem e tipografia gigante) e "Ele segue o seu mouse" (personagem que acompanha o cursor e vídeo que anda com a rolagem).

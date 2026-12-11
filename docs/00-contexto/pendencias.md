@@ -45,9 +45,9 @@
 ### PD-08 — Rastreio automático
 - O código de rastreio é informado pela dona ao marcar "enviado"; a atualização automática do status pelo Melhor Envio (webhook de rastreio) ficou para depois do lançamento. Confirmar se é necessária já no MVP.
 
-### PD-09 — Fotos das coleções da landing
-- **O quê:** uma foto por coleção (missa, noivas, primeira comunhão, infantil) para os arcos da landing. Hoje os arcos mostram uma textura de renda provisória.
-- O véu da abertura é desenhado em WebGL (não precisa de vídeo nem de modelo). Catálogo e páginas de produto usam só fotos reais dos véus da Durva (CDC art. 37).
+### PD-09 — Imagens da landing (véu da abertura e coleções)
+- **Véu da abertura:** hoje é uma imagem **provisória** gerada por IA (`src/components/landing/veil/veu-teste.webp`), animada em WebGL. Antes de publicar, precisa ser um véu que a Durva vende de verdade (foto ou IA feita a partir da foto dele). Opcional: vídeo curto do véu balançando (Veo 3.1 ou Kling, via Higgsfield) para a rolagem.
+- **Coleções:** uma foto por coleção (missa, noivas, primeira comunhão, infantil) para os arcos. Hoje mostram uma textura de renda provisória. Catálogo e páginas de produto usam só fotos reais dos véus da Durva (CDC art. 37).
 - **Decidir:** quem fotografa e quando.
 - **Bloqueia:** só o acabamento dos arcos; a landing já funciona.
 

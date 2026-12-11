@@ -9,9 +9,9 @@ import { usePinnedProgress } from "./use-pinned";
 import { MediaPlaceholder } from "./media-placeholder";
 
 /**
- * "O véu que se revela": no notebook a seção fica presa à tela e a rolagem avança o vídeo
- * (véu inteiro → close na renda). No celular e com menos movimento, o vídeo não é preso:
- * aparece o pôster ao lado do texto.
+ * "O véu que se revela": no notebook a seção fica presa à tela e a rolagem avança o vídeo.
+ * No celular o vídeo acompanha a rolagem sem prender a seção. Com menos movimento, aparece
+ * só o pôster ao lado do texto.
  */
 export function ScrollVideo({
   media,
@@ -26,6 +26,32 @@ export function ScrollVideo({
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const scrub = !!media && !reduce;
+
+  // Só baixa o vídeo (~3 MB) quando a seção chega perto da tela.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const video = videoRef.current;
+    if (!scrub || !section || !video) return;
+    const startLoading = () => {
+      video.preload = "auto";
+      video.load();
+    };
+    if (typeof IntersectionObserver === "undefined") {
+      startLoading();
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          startLoading();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "100% 0px" },
+    );
+    io.observe(section);
+    return () => io.disconnect();
+  }, [scrub]);
 
   const onProgress = useCallback((p: number) => {
     const video = videoRef.current;
@@ -54,8 +80,9 @@ export function ScrollVideo({
       aria-label={label}
       className={scrub ? "scroll-video relative lg:h-[260vh]" : "relative"}
     >
-      <div className="mx-auto grid max-w-[1360px] gap-10 px-4 lg:sticky lg:top-[76px] lg:h-[calc(100dvh-76px)] lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-10">
-        <div className="bg-photo relative aspect-[4/5] overflow-hidden rounded-[28px] lg:aspect-auto lg:h-[min(680px,calc(100dvh-140px))]">
+      <div className="mx-auto grid max-w-[1360px] gap-8 px-4 lg:sticky lg:top-[76px] lg:h-[calc(100dvh-76px)] lg:grid-cols-[auto_1fr] lg:items-center lg:gap-20 lg:px-10">
+        {/* Vídeo em pé (9:16), como foi gerado: nada do véu fica cortado. */}
+        <div className="bg-photo relative mx-auto aspect-[9/16] h-[min(78svh,640px)] overflow-hidden rounded-[28px] lg:h-[min(720px,calc(100dvh-140px))]">
           {!media ? (
             <MediaPlaceholder />
           ) : scrub ? (
@@ -66,7 +93,7 @@ export function ScrollVideo({
               aria-label={media.alt}
               muted
               playsInline
-              preload="auto"
+              preload="none"
               className="absolute inset-0 h-full w-full object-cover"
             />
           ) : (
@@ -75,7 +102,7 @@ export function ScrollVideo({
               alt={media.alt}
               fill
               unoptimized
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
           )}

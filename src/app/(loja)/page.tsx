@@ -70,7 +70,7 @@ export default async function Home() {
 
       <section aria-label="Abertura" className="mx-auto max-w-[1360px] px-4 pt-4 lg:px-10 lg:pt-10">
         <div className="flex flex-col-reverse gap-8 lg:flex-row lg:items-stretch lg:gap-10">
-          <div className="flex flex-col justify-between gap-10 px-2 lg:flex-1 lg:py-10">
+          <div className="flex flex-col justify-between gap-10 px-2 lg:flex-1 lg:py-10 lg:pr-8">
             <div className="flex flex-col gap-6 lg:gap-7">
               <p className="eyebrow rise">Véus para missa · noiva · primeira comunhão</p>
               <h1
@@ -98,10 +98,11 @@ export default async function Home() {
               </Link>
             </div>
           </div>
+          {/* Vídeo em pé (9:16), como foi gerado, para não cortar o véu. */}
           <HeroMedia
             media={landingMedia.hero}
             label="Vídeo do véu"
-            className="aspect-[4/5] rounded-[28px] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[min(760px,calc(100dvh-150px))] lg:flex-[1.15]"
+            className="mx-auto aspect-[9/16] h-[min(72svh,680px)] rounded-[28px] lg:mx-0 lg:h-[min(780px,calc(100dvh-150px))] lg:shrink-0"
           />
         </div>
       </section>
@@ -196,20 +197,28 @@ export default async function Home() {
       </section>
 
       <section aria-label="Detalhe da renda" className="mx-auto max-w-[1360px] px-4 pt-24 lg:px-10 lg:pt-32">
-        <div className="relative">
+        <div className="grid items-center gap-8 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-20">
+          <div className="order-2 flex flex-col gap-5 lg:order-1">
+            <p className="eyebrow">A renda</p>
+            <p className="font-display text-[2.6rem] leading-[1.02] lg:text-[4.25rem]">
+              Cada detalhe, <em className="text-accent">um cuidado</em>
+            </p>
+            <p className="text-muted-foreground max-w-md text-[1.05rem] leading-relaxed">
+              Escolhemos peça por peça e conferimos cada borda antes de embalar.
+            </p>
+            <Link
+              href="/veus"
+              className="mt-2 self-start text-sm tracking-wide underline-offset-8 hover:underline"
+            >
+              Ver os véus →
+            </Link>
+          </div>
           <HeroMedia
             media={landingMedia.lace}
             label="Vídeo da renda"
-            className="aspect-[4/5] rounded-[28px] sm:aspect-[16/9] lg:aspect-auto lg:h-[560px]"
+            lazy
+            className="order-1 aspect-[4/5] rounded-[28px] lg:order-2"
           />
-          <div className="bg-background/85 absolute inset-x-3 bottom-3 rounded-3xl p-6 backdrop-blur-xl sm:inset-x-auto sm:right-8 sm:bottom-8 sm:max-w-md sm:p-9">
-            <p className="font-display text-[2rem] leading-[1.08] lg:text-[2.6rem]">
-              Cada detalhe, <em className="text-accent">um cuidado</em>
-            </p>
-            <p className="text-muted-foreground mt-3 leading-relaxed">
-              Escolhemos peça por peça e conferimos cada borda antes de embalar.
-            </p>
-          </div>
         </div>
       </section>
 

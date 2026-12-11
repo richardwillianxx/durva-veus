@@ -24,7 +24,20 @@ export const landingMedia: {
   /** Detalhe: close da renda em loop. */
   lace: LandingVideo | null;
 } = {
-  hero: null,
-  story: null,
-  lace: null,
+  // Gerados no Google Flow (Veo 3.1) e preparados com o ffmpeg (design-system.md › Vídeos).
+  hero: {
+    src: "/landing/veu-flutuando.mp4",
+    poster: "/landing/veu-flutuando.webp",
+    alt: "Véu de tule com capuz, laço de cetim e borda de renda flutuando no ar",
+  },
+  story: {
+    src: "/landing/veu-revela.mp4",
+    poster: "/landing/veu-revela.webp",
+    alt: "O véu flutuando dá lugar a uma mantilha com renda de rosas, usada por uma mulher de costas",
+  },
+  lace: {
+    src: "/landing/renda.mp4",
+    poster: "/landing/renda.webp",
+    alt: "Close da renda de rosas e da barra rendada da mantilha",
+  },
 };

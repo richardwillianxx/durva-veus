@@ -19,7 +19,7 @@ export function CartCount() {
       {shown > 0 && (
         <span
           aria-hidden
-          className="bg-accent absolute top-1.5 right-1 flex size-4 items-center justify-center rounded-full text-[0.65rem] text-white"
+          className="bg-foreground absolute top-1 right-0.5 flex size-[18px] items-center justify-center rounded-full text-[0.65rem] text-white"
         >
           {shown}
         </span>

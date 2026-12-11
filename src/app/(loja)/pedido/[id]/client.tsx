@@ -50,7 +50,7 @@ export function ReturnRequest({
   const [pending, setPending] = useState(false);
   const router = useRouter();
   return (
-    <section className="border-border bg-surface mt-8 border p-5">
+    <section className="border-border bg-surface mt-8 rounded-3xl border p-5">
       <h2 className="text-sm font-medium">Desistir da compra</h2>
       <p className="text-muted-foreground mt-1 text-sm">
         Você pode desistir até {deadline}, com reembolso integral, incluindo o frete (CDC, art. 49).
@@ -78,7 +78,7 @@ export function ReturnRequest({
               maxLength={500}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="border-border bg-background min-h-20 border p-2"
+              className="border-border bg-background min-h-20 rounded-2xl border p-2"
             />
           </label>
           <p role="alert" className="text-danger text-sm">
@@ -121,7 +121,7 @@ export function ReviewForm({
     );
   return (
     <form
-      className="border-border bg-surface flex flex-col gap-3 border p-4"
+      className="border-border bg-surface flex flex-col gap-3 rounded-2xl border p-4"
       onSubmit={async (e) => {
         e.preventDefault();
         setPending(true);
@@ -168,7 +168,7 @@ export function ReviewForm({
           maxLength={1000}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          className="border-border bg-background min-h-24 border p-2"
+          className="border-border bg-background min-h-24 rounded-2xl border p-2"
         />
       </label>
       <label className="flex flex-col gap-1.5 text-sm">

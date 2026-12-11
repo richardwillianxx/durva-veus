@@ -85,7 +85,7 @@ export function DeleteAccount() {
     );
   return (
     <form
-      className="border-danger flex flex-col gap-4 border p-4"
+      className="border-danger flex flex-col gap-4 rounded-2xl border p-4"
       onSubmit={(e) => {
         e.preventDefault();
         start(async () => {

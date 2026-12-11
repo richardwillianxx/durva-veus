@@ -59,7 +59,7 @@ export default async function PedidoPage({ params, searchParams }: PageProps<"/p
     <div className="mx-auto max-w-3xl px-4 py-10 lg:py-14">
       <StatusPoller active={order.status === "awaiting_payment"} />
       <p className="text-muted-foreground text-xs tracking-[0.2em] uppercase">Pedido {order.orderNumber}</p>
-      <h1 className="mt-1 text-2xl font-light">
+      <h1 className="font-display mt-2 text-4xl lg:text-5xl">
         {order.status === "awaiting_payment"
           ? "Falta só o pagamento"
           : order.status === "canceled"
@@ -71,7 +71,7 @@ export default async function PedidoPage({ params, searchParams }: PageProps<"/p
       </p>
 
       {waitingPix && (
-        <section className="border-border bg-surface mt-8 flex flex-col items-center gap-4 border p-6 text-center">
+        <section className="border-border bg-surface mt-8 flex flex-col items-center gap-4 rounded-3xl border p-6 text-center">
           <h2 className="text-lg font-light">Pague com Pix</h2>
           {payment.pixQrCodeBase64 && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -98,13 +98,13 @@ export default async function PedidoPage({ params, searchParams }: PageProps<"/p
       )}
 
       {order.status === "awaiting_payment" && payment?.method === "card" && (
-        <p className="border-border bg-surface mt-6 border p-4 text-sm">
+        <p className="border-border bg-surface mt-6 rounded-2xl border p-4 text-sm">
           Estamos aguardando a confirmação do cartão pelo Mercado Pago. Esta página atualiza sozinha.
         </p>
       )}
 
       {order.status === "awaiting_payment" && payment && !payment.providerPaymentId && (
-        <p className="border-danger text-danger mt-6 border p-4 text-sm">
+        <p className="border-danger text-danger mt-6 rounded-2xl border p-4 text-sm">
           Não conseguimos iniciar o pagamento.{" "}
           <Link href="/checkout" className="underline">
             Volte ao checkout
@@ -126,7 +126,7 @@ export default async function PedidoPage({ params, searchParams }: PageProps<"/p
       )}
 
       {order.status === "return_requested" && (
-        <p className="border-border bg-surface mt-6 border p-4 text-sm">
+        <p className="border-border bg-surface mt-6 rounded-2xl border p-4 text-sm">
           Recebemos sua desistência. Vamos combinar a devolução por e-mail; o reembolso é feito assim que o
           véu chegar.
         </p>

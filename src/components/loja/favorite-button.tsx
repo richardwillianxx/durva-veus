@@ -24,7 +24,7 @@ export function FavoriteButton({
       aria-pressed={fav}
       aria-label={fav ? "Remover dos favoritos" : "Adicionar aos favoritos"}
       disabled={pending}
-      className="border-border bg-surface flex size-11 items-center justify-center border"
+      className="border-border bg-surface hover:border-foreground flex size-11 items-center justify-center rounded-full border transition-colors"
       onClick={() =>
         start(async () => {
           const r = await toggleFavoriteAction(productId);

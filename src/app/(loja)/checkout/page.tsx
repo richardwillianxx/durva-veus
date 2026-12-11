@@ -12,7 +12,7 @@ export default async function CheckoutPage() {
   const saved = session ? await listAddresses(session.user.id) : [];
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 lg:px-12 lg:py-12">
-      <h1 className="text-2xl font-light tracking-wide">Finalizar compra</h1>
+      <h1 className="font-display text-5xl lg:text-6xl">Finalizar compra</h1>
       <CheckoutForm
         giftWrapCents={commerce.giftWrapCents}
         maxInstallments={commerce.maxInstallments}

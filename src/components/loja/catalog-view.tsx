@@ -41,10 +41,19 @@ export function CatalogView({
   searchParams?: Record<string, string | string[] | undefined>;
 }) {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 lg:px-12 lg:py-12">
-      <h1 className="text-2xl font-light tracking-wide lg:text-3xl">{title}</h1>
-      {intro && <p className="text-muted-foreground mt-2 max-w-2xl">{intro}</p>}
-      <div className="border-border mt-6 flex flex-wrap items-center justify-between gap-4 border-b pb-4">
+    <div className="mx-auto max-w-[1360px] px-4 py-10 lg:px-10 lg:py-14">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+        <h1 className="font-display text-[3.25rem] leading-[0.95] lg:text-[5.5rem]">
+          {title}
+          <sup aria-hidden className="text-muted-foreground ml-2 align-top font-sans text-sm tracking-normal">
+            {products.length}
+          </sup>
+        </h1>
+        {intro && (
+          <p className="text-muted-foreground max-w-md text-[0.95rem] leading-relaxed lg:pb-3">{intro}</p>
+        )}
+      </div>
+      <div className="border-border mt-8 flex flex-wrap items-center justify-between gap-4 border-b pb-5">
         <nav aria-label="Coleções" className="flex flex-wrap gap-2">
           <Chip href="/veus" active={!activeCategory}>
             Todos
@@ -66,12 +75,12 @@ export function CatalogView({
             )
           }
         >
-          <summary className="border-border bg-surface flex min-h-11 cursor-pointer items-center border px-4 text-sm">
+          <summary className="border-border bg-surface hover:border-foreground flex min-h-11 cursor-pointer items-center rounded-full border px-5 text-sm transition-colors">
             Filtrar e ordenar
           </summary>
           <form
             action={basePath}
-            className="border-border bg-surface mt-3 flex flex-col gap-4 border p-4 text-sm lg:min-w-96"
+            className="border-border bg-surface mt-3 flex flex-col gap-5 rounded-3xl border p-6 text-sm shadow-[0_20px_60px_rgba(0,0,0,0.06)] lg:min-w-96"
           >
             {hiddenQuery !== undefined && <input type="hidden" name="q" value={hiddenQuery} />}
             {facets && facets.colors.length > 0 && (
@@ -118,7 +127,7 @@ export function CatalogView({
                   name="de"
                   inputMode="numeric"
                   defaultValue={filters?.minPriceCents ? filters.minPriceCents / 100 : ""}
-                  className="border-border h-11 w-24 border px-2"
+                  className="border-border h-11 w-24 rounded-full border px-4"
                 />
               </label>
               <label className="flex flex-col gap-1">
@@ -127,13 +136,17 @@ export function CatalogView({
                   name="ate"
                   inputMode="numeric"
                   defaultValue={filters?.maxPriceCents ? filters.maxPriceCents / 100 : ""}
-                  className="border-border h-11 w-24 border px-2"
+                  className="border-border h-11 w-24 rounded-full border px-4"
                 />
               </label>
             </fieldset>
             <label className="flex flex-col gap-1">
               Ordenar
-              <select name="ordem" defaultValue={sort} className="border-border bg-surface h-11 border px-2">
+              <select
+                name="ordem"
+                defaultValue={sort}
+                className="border-border bg-surface h-11 rounded-full border px-4"
+              >
                 {sorts.map((s) => (
                   <option key={s.value} value={s.value}>
                     {s.label}
@@ -144,7 +157,7 @@ export function CatalogView({
             <div className="flex gap-3">
               <button
                 type="submit"
-                className="bg-foreground text-background h-11 px-5 text-xs tracking-widest uppercase"
+                className="bg-foreground text-background h-11 rounded-full px-6 text-xs tracking-widest uppercase"
               >
                 Aplicar
               </button>
@@ -158,16 +171,16 @@ export function CatalogView({
           </form>
         </details>
       </div>
-      <p className="text-muted-foreground my-4 text-sm" aria-live="polite">
+      <p className="text-muted-foreground my-6 text-sm" aria-live="polite">
         {products.length} {products.length === 1 ? "véu" : "véus"}
       </p>
       <ProductGrid products={products} />
       {hasMore && searchParams && (
-        <div className="mt-10 flex justify-center">
+        <div className="mt-16 flex justify-center">
           <Link
             href={withParam(searchParams, "mostrar", String((Number(searchParams.mostrar) || 1) + 1))}
             scroll={false}
-            className="border-foreground flex min-h-11 items-center border px-6 text-xs tracking-widest uppercase"
+            className="border-border hover:border-foreground flex min-h-12 items-center rounded-full border px-8 text-xs tracking-widest uppercase transition-colors"
           >
             Carregar mais
           </Link>
@@ -183,8 +196,10 @@ function Chip({ href, active, children }: { href: string; active: boolean; child
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex min-h-11 items-center border px-4 text-sm",
-        active ? "border-foreground bg-foreground text-background" : "border-border bg-surface",
+        "flex min-h-11 items-center rounded-full border px-5 text-sm transition-colors",
+        active
+          ? "border-foreground bg-foreground text-background"
+          : "border-border bg-surface hover:border-foreground",
       )}
     >
       {children}

@@ -2,7 +2,9 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export function Badge({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
-  return <span className={cn("inline-block px-2 py-0.5 text-xs tracking-wide", className)} {...props} />;
+  return (
+    <span className={cn("inline-block rounded-full px-3 py-1 text-xs tracking-wide", className)} {...props} />
+  );
 }
 
 export function SectionTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {

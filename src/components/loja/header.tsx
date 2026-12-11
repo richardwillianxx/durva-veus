@@ -32,7 +32,7 @@ export function Header() {
                 <Link
                   key={c.href}
                   href={c.href}
-                  className="after:bg-foreground relative py-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100"
+                  className="after:bg-foreground relative py-1 whitespace-nowrap after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100"
                 >
                   {c.label}
                 </Link>

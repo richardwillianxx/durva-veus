@@ -46,7 +46,7 @@
 - O código de rastreio é informado pela dona ao marcar "enviado"; a atualização automática do status pelo Melhor Envio (webhook de rastreio) ficou para depois do lançamento. Confirmar se é necessária já no MVP.
 
 ### PD-09 — Vídeos e fotos da página inicial
-- **Vídeos:** três tomadas geradas no Google Flow (Veo 3.1) a partir de um véu que a Durva vende (CDC art. 37): véu flutuando, véu → close na renda (rolagem) e close da renda. Como gerar e preparar: [`design-system.md` › Vídeos](../10-design/design-system.md#vídeos-da-página-inicial-pd-09). Enquanto não chegam, a página mostra um painel claro com o desenho da marca.
+- **Vídeos:** os três estão na página desde 11/12/2026 (`public/landing/`), gerados no Google Flow pelo Richard: véu com capuz flutuando (abertura), véu flutuando que vira uma mantilha de renda de rosas usada por uma mulher de costas (rolagem) e close dessa renda (detalhe). **Falta confirmar** que os dois modelos mostrados (o véu com capuz e a mantilha de rosas) são véus que a Durva vende (CDC art. 37); se não forem, gerar de novo a partir das fotos deles. Como gerar e preparar: [`design-system.md` › Vídeos](../10-design/design-system.md#vídeos-da-página-inicial-pd-09).
 - **Fotos:** as das coleções saem da foto mais recente de cada coleção; faltam as fotos reais dos véus (PD-03).
 - **Bloqueia:** só o acabamento visual; a página funciona sem eles.
 

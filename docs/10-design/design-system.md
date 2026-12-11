@@ -43,7 +43,14 @@
 
 ## Vídeos da página inicial (PD-09)
 - Gerados no Google Flow (Veo 3.1) a partir de uma foto real do véu tratada no Nano Banana Pro, **com fundo da mesma cor da página** (`#FFFFFF` a `#F4F2EE`) para não virar um quadro.
-- Três tomadas: `hero` (véu flutuando em loop, primeiro quadro igual ao último), `story` (véu inteiro → close na renda, ligado à rolagem) e `lace` (close da renda em loop). Configuração em `src/content/landing-media.ts`; arquivos em `public/landing/`.
+- Três tomadas: `hero` (véu flutuando em loop), `story` (ligado à rolagem) e `lace` (close da renda em loop). Configuração em `src/content/landing-media.ts`; arquivos em `public/landing/`.
+- Formato: **em pé (9:16)**, como o Flow gera; a abertura e a rolagem mostram o vídeo inteiro em pé, sem cortar o véu. O close da renda é um recorte 4:5.
+- Preparo dos vídeos de 11/12/2026 (fonte: 1080×1920, 24 quadros/s, 8 s, sem áudio no site):
+  - `veu-flutuando.mp4`: segundos 1–8 com o último segundo fundido no início, para o loop não pular (`xfade` de 1 s), CRF 26, 1,8 MB.
+  - `veu-revela.mp4`: vídeo inteiro em 720×1280, quadro-chave a cada 4 quadros (`-g 4`) para acompanhar a rolagem, CRF 27, 3 MB. Só baixa quando a seção chega perto da tela.
+  - `renda.mp4`: segundos 6–8 recortados em 900×1125 a partir de (90, 700), ampliados para 864×1080, ida e volta (4 s), CRF 27, 1,6 MB. Só baixa perto da tela.
+  - Pôsteres: primeiro quadro de cada um em `.webp`.
+- Os vídeos em loop só tocam quando aparecem na tela e pausam ao sair; quem prefere menos movimento vê o pôster até apertar "Reproduzir".
 - O vídeo da rolagem precisa de quadros-chave frequentes para acompanhar o dedo:
   `ffmpeg -i entrada.mp4 -an -vf "scale=1280:-2,fps=30" -c:v libx264 -preset veryfast -crf 22 -g 1 -pix_fmt yuv420p -movflags +faststart story.mp4`
   (os de loop podem usar `-g 60`). Pôster: o primeiro quadro em `.webp`.

@@ -228,3 +228,30 @@ O Richard quis ver a landing sem GSAP antes de decidir e trocou a pessoa por um 
 - Confirmar o visual com a dona (PD-10).
 - Vídeos do Flow e fotos reais (PD-09, PD-03).
 
+## CHG-20261211-03 — Vídeos do Flow na página inicial
+
+| Campo | Valor |
+|---|---|
+| Data | 2026-12-11 |
+| Tipo | `feat` |
+| Escopo | `public/landing/`, `src/content/landing-media.ts`, `src/components/home/`, `src/app/(loja)/page.tsx`, docs |
+| IDs relacionados | LOJ-01, PD-09, TO-20 |
+| Autor | Claude (vídeos gerados pelo Richard no Google Flow: "melhore, ajuste, faça acontecer") |
+| Skills utilizadas | `tdd`, `vitest`, `playwright-best-practices` |
+| Branch / PR | `feat/visual-moderno` (PR #5) |
+
+### O que mudou
+- Dos três arquivos enviados, dois eram idênticos; ficaram duas fontes: véu flutuando e véu que vira mantilha.
+- **Abertura:** véu com capuz flutuando em loop sem pulo (último segundo fundido no início).
+- **"O véu que se revela":** a rolagem avança o vídeo (véu flutuando → mantilha de renda de rosas). No notebook a seção fica presa à tela; no celular o vídeo acompanha a rolagem sem prender.
+- **Detalhe da renda:** close recortado do fim do segundo vídeo, em ida e volta; a seção passou a ter texto à esquerda e vídeo à direita (sem ampliar demais o vídeo).
+- Vídeos em pé (9:16) mostrados inteiros; áudio removido; arquivos de 1,6 a 3 MB; os de baixo da dobra só baixam perto da tela; loops só tocam visíveis.
+
+### Testes
+- `pnpm test`: 37 arquivos, 179 testes passando (novos: vídeo só toca quando aparece na tela; os três vídeos e pôsteres existem em `public/landing/`).
+- Playwright (celular, tablet e notebook): 51 passando, 3 pulados (sandbox do Mercado Pago).
+- `pnpm lint`, `pnpm typecheck` e `pnpm build` sem erros.
+
+### Pendências e riscos
+- Confirmar que o véu com capuz e a mantilha de rosas são modelos da Durva (CDC art. 37, PD-09).
+

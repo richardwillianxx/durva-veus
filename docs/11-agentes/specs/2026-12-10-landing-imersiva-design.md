@@ -1,6 +1,6 @@
 # Landing page imersiva "O véu que se revela" — especificação
 
-> **Status:** implementada em versão sem bibliotecas — 10/12/2026 (ver a atualização abaixo).
+> **Status:** substituída em 11/12/2026 pelo visual moderno em fundo branco (DC-13, CHG-20261211-02). O véu em WebGL e a página escura saíram; o histórico abaixo fica como registro.
 > **Atualização 10/12/2026 (versão implementada):** a pedido do Richard, a primeira versão foi feita **sem bibliotecas novas** (sem GSAP, Lenis e Three.js) e **sem pessoa**: só um véu flutuando. Isso substitui as cenas 1–3 abaixo:
 > - **Cenas 1–3 juntas** (seção presa à tela, ~420vh): mantilha de tule com borda de renda desenhada em **WebGL puro** (uma malha, um shader). Flutua com vento, é empurrada pelo cursor (notebook) ou pela inclinação do aparelho (Android, sem pedir permissão no iOS), gira e cai com a rolagem e, no fim, a câmera chega bem perto da renda. Três textos trocam em 0, 34% e 67% da rolagem.
 > - Sem vídeo e sem sequência de quadros; a PD-09 fica só com as fotos das coleções. Cenas 4–6, faixa com pausa e modos (completo, celular, estático) seguem como descritos.

@@ -198,3 +198,33 @@ O Richard quis ver a landing sem GSAP antes de decidir e trocou a pessoa por um 
 ### Pendências e riscos
 - Trocar a imagem por um véu real da Durva antes de publicar (CDC art. 37).
 
+## CHG-20261211-02 — Visual moderno em fundo branco e carrinho lateral
+
+| Campo | Valor |
+|---|---|
+| Data | 2026-12-11 |
+| Tipo | `feat` |
+| Escopo | `src/app/globals.css`, `src/app/layout.tsx`, `src/components/ui/`, `src/components/loja/`, `src/components/home/`, `src/app/(loja)/`, `src/content/landing-media.ts`, `src/lib/`, `tests/e2e/`, docs, canvas de design |
+| IDs relacionados | DC-13, LOJ-01, LOJ-02, LOJ-03, LOJ-04, TO-19, TO-20, PD-09, PD-10 |
+| Autor | Claude (pedido do Richard: "visual mais moderno, fundo branco, mais chique e dinâmico também por dentro") |
+| Skills utilizadas | `ui-ux-pro-max`, `tailwind-design-system`, `tdd`, `vitest`, `playwright-best-practices` |
+| Branch / PR | `feat/visual-moderno` |
+
+### O que mudou
+- **Canvas:** nova página "Visual moderno (branco)" com página inicial (notebook e celular), catálogo, véu com carrinho lateral e véu no celular.
+- **Tokens:** fundo branco, tinta `#111111`, sálvia só como acento, painéis `soft`, fundo de foto `photo`; Cormorant Garamond em toda a loja (`font-display`), rótulo `eyebrow`.
+- **Componentes:** botões e campos em pílula com leve subida ao passar o mouse; cabeçalho fixo de vidro fosco com busca em pílula; cartões com foto arredondada que sobe e aproxima, e "Escolher tamanho"; catálogo com título grande e filtros em pílula; página do véu com galeria arredondada, coluna de compra fixa ao rolar e painéis suaves; rodapé claro; menu do celular em tela cheia com títulos grandes; caixas e controles das demais páginas arredondados; títulos das páginas em serifa.
+- **Carrinho lateral (LOJ-04):** `<dialog>` nativo que abre ao adicionar um véu ou pelo ícone da sacola, com preços e subtotal recalculados no servidor (RN-02-001), quantidade, remover, "Finalizar compra" (ou "Revisar carrinho" se houver problema de estoque). Sem JavaScript, o ícone continua levando a `/carrinho`.
+- **Página inicial (LOJ-01):** substitui a landing escura com véu em WebGL (removidos `(landing)/`, `components/landing/` e `lib/landing/mode.ts`). Abertura com título e vídeo, faixa em movimento, coleções em mosaico com a foto mais recente de cada uma, "O véu que se revela" com vídeo ligado à rolagem no notebook, novidades, detalhe da renda e garantias. Vídeos configurados em `src/content/landing-media.ts`; enquanto não chegam (PD-09), um painel claro com o desenho da marca. Vídeo com botão de pausa e parado para quem prefere menos movimento. Nenhuma dependência nova.
+- **Testes alterados e por quê:** `compra.spec.ts` passa pelo carrinho lateral depois de adicionar; `landing.spec.ts` reescrito para a nova página (saem os testes do véu em WebGL e da transição de arco, que deixaram de existir); `sequence.test.ts` perde as poses do véu e ganha `videoTimeFor`; o teste da faixa foi para `components/home/marquee.test.tsx`. O axe agora espera as animações de entrada terminarem (`tests/e2e/helpers.ts`), sem afrouxar as regras: durante a animação o texto ainda está semitransparente.
+- Docs: DC-13, design system (tokens, tipografia, movimento, vídeos com o comando do ffmpeg), telas LOJ-01 e LOJ-04, PD-09 e nova PD-10, TO-20, especificação e plano da landing marcados como substituídos, CLAUDE.md §1 e §2.1.
+
+### Testes
+- `pnpm test`: 37 arquivos, 176 testes passando (novos: carrinho lateral, vídeos da página inicial, tempo do vídeo pela rolagem).
+- Playwright (celular, tablet e notebook): 51 passando, 3 pulados (dependem do sandbox do Mercado Pago, como antes).
+- `pnpm lint`, `pnpm typecheck`, `pnpm format:check` e `pnpm build` sem erros.
+
+### Pendências e riscos
+- Confirmar o visual com a dona (PD-10).
+- Vídeos do Flow e fotos reais (PD-09, PD-03).
+

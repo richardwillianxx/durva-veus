@@ -26,4 +26,4 @@
 
 ## Decisões da cliente (DC)
 
-Ver [`decisoes-do-cliente.md`](../12-comunicacao/decisoes-do-cliente.md): DC-01 a DC-12, de 08/12/2026.
+Ver [`decisoes-do-cliente.md`](../12-comunicacao/decisoes-do-cliente.md): DC-01 a DC-12, de 08/12/2026, e DC-13 (visual moderno em fundo branco), de 11/12/2026.

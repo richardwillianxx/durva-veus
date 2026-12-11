@@ -1,5 +1,7 @@
 # Landing page imersiva — plano de implementação
 
+> **Substituído em 11/12/2026:** a página inicial passou ao visual moderno em fundo branco (DC-13, CHG-20261211-02), com vídeos do Flow no lugar do véu em WebGL.
+
 > **Atualização 10/12/2026:** executado na versão sem bibliotecas e só com o véu (ver a [especificação](../specs/2026-12-10-landing-imersiva-design.md)). As tarefas de GSAP, Lenis, Three.js e sequência de quadros ficaram de fora; no lugar delas: `src/lib/landing/` (modos e poses do véu, com testes), `src/components/landing/veil/` (WebGL puro e palco com volta ao véu estático), cenas em `src/components/landing/scenes/`, `src/app/(landing)/` e `tests/e2e/landing.spec.ts`. Branch `feat/landing-imersiva`.
 
 > **Para agentes:** executar tarefa por tarefa, na ordem, marcando os `- [ ]`. Cada tarefa termina com testes verdes e um commit (Conventional Commits com os IDs).

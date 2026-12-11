@@ -45,11 +45,14 @@
 ### PD-08 — Rastreio automático
 - O código de rastreio é informado pela dona ao marcar "enviado"; a atualização automática do status pelo Melhor Envio (webhook de rastreio) ficou para depois do lançamento. Confirmar se é necessária já no MVP.
 
-### PD-09 — Imagens da landing (véu da abertura e coleções)
-- **Véu da abertura:** hoje é uma imagem **provisória** gerada por IA (`src/components/landing/veil/veu-teste.webp`), animada em WebGL. Antes de publicar, precisa ser um véu que a Durva vende de verdade (foto ou IA feita a partir da foto dele). Opcional: vídeo curto do véu balançando (Veo 3.1 ou Kling, via Higgsfield) para a rolagem.
-- **Coleções:** uma foto por coleção (missa, noivas, primeira comunhão, infantil) para os arcos. Hoje mostram uma textura de renda provisória. Catálogo e páginas de produto usam só fotos reais dos véus da Durva (CDC art. 37).
-- **Decidir:** quem fotografa e quando.
-- **Bloqueia:** só o acabamento dos arcos; a landing já funciona.
+### PD-09 — Vídeos e fotos da página inicial
+- **Vídeos:** três tomadas geradas no Google Flow (Veo 3.1) a partir de um véu que a Durva vende (CDC art. 37): véu flutuando, véu → close na renda (rolagem) e close da renda. Como gerar e preparar: [`design-system.md` › Vídeos](../10-design/design-system.md#vídeos-da-página-inicial-pd-09). Enquanto não chegam, a página mostra um painel claro com o desenho da marca.
+- **Fotos:** as das coleções saem da foto mais recente de cada coleção; faltam as fotos reais dos véus (PD-03).
+- **Bloqueia:** só o acabamento visual; a página funciona sem eles.
+
+### PD-10 — Confirmar o visual moderno com a dona
+- **O quê:** mostrar a ela o visual em fundo branco (DC-13) e o canvas; registrar a confirmação ou os ajustes.
+- **Bloqueia:** lançamento.
 
 ## Divergências abertas
 

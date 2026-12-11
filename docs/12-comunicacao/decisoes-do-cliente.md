@@ -18,3 +18,10 @@
 | DC-10 | Identidade visual **Minimalista**, com o logo da proposta (linha dupla em forma de véu sobre "DURVA"). As propostas Clássico Sacro, Renda Delicada e Azul Mariano foram descartadas. | `design-system.md` |
 | DC-11 | Telas aprovadas: loja e painel, em **celular, tablet e notebook** (responsivo, qualquer sistema com navegador). | `telas.md` |
 | DC-12 | Custos fora da conta do projeto: **MEI** (decisão da dona, PD-04). | `escopo-e-marcos.md` |
+
+## Decisões de 11/12/2026 — visual da loja
+
+| ID | Decisão | Gerou |
+|---|---|---|
+| DC-13 | Visual **moderno em fundo branco** para a loja toda (página inicial, catálogo, véu, carrinho, conta): títulos em serifa fina (Cormorant Garamond), fotos com cantos arredondados, botões em pílula, cabeçalho de vidro fosco, carrinho lateral. Mantém o logo e a sálvia da DC-10, que segue valendo para a marca. A página inicial deixa o fundo escuro e terá vídeos do véu gerados por IA a partir de um véu real (PD-09). Pedido do Richard; **confirmar com a dona** antes do lançamento. | `design-system.md`, `telas.md`, CHG-20261211-02 |
+

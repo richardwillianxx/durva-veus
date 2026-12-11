@@ -6,10 +6,10 @@
 
 | ID | Tela | Rota (alvo) | Módulo | Desenhada |
 |---|---|---|---|---|
-| LOJ-01 | Home: landing imersiva "O véu que se revela" (véu em WebGL, seções presas, coleções, "Entrar na loja" → `/veus`; versão estática com menos movimento) | `/` | MOD-01 | celular, tablet, notebook (canvas: página "Novo visual (editorial)") |
+| LOJ-01 | Página inicial no visual moderno (DC-13): abertura com título e vídeo do véu, faixa em movimento, coleções em mosaico, "O véu que se revela" (vídeo ligado à rolagem no notebook), novidades, detalhe da renda e garantias. Sem vídeo enviado, mostra um painel claro com o desenho da marca | `/` | MOD-01 | celular, tablet, notebook (canvas: página "Visual moderno (branco)") |
 | LOJ-02 | Catálogo e busca | `/veus`, `/colecoes/[slug]`, `/busca` | MOD-01 | celular, tablet, notebook |
 | LOJ-03 | Página do véu | `/veus/[slug]` | MOD-01, 04, 07 | celular, notebook |
-| LOJ-04 | Carrinho | `/carrinho` | MOD-02 | — (segue o padrão do checkout) |
+| LOJ-04 | Carrinho: página `/carrinho` e carrinho lateral (abre ao adicionar um véu ou pelo ícone da sacola; preços do servidor; "Finalizar compra", "Continuar comprando", "Ver carrinho completo") | `/carrinho` | MOD-02 | celular, notebook (canvas: "Loja · véu + sacola lateral") |
 | LOJ-05 | Checkout | `/checkout` | MOD-02, 03, 04 | celular, notebook |
 | LOJ-06 | Pedido confirmado (QR do Pix) | `/pedido/[id]/confirmado` | MOD-03 | — |
 | LOJ-07 | Entrar / criar conta / recuperar senha | `/entrar`, `/criar-conta` | MOD-06 | — |

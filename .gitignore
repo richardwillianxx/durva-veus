@@ -46,3 +46,6 @@ Thumbs.db
 
 # Claude Code (configuração local de cada pessoa)
 .claude/settings.local.json
+
+# Cache do Python das skills
+__pycache__/
